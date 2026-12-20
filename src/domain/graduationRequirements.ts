@@ -78,11 +78,10 @@ export const graduationRequirements: GraduationCategory[] = [
     subjectAreas: ['Social Studies'],
     requiredCourseGroups: [
       { id: 'civics-9', label: 'Civics 9', oneOfCourseIds: ['77030', '77040'] },
-      { id: 'geography-9', label: 'Geography 9', oneOfCourseIds: ['77930'] },
-      { id: 'us-history-10', label: 'U.S. History 10', oneOfCourseIds: ['77011 + 77012'] },
-      { id: 'world-history-11', label: 'World History 11', oneOfCourseIds: ['77141 + 77142'] },
-      { id: 'economics-12', label: 'Economics 12', oneOfCourseIds: ['77211'] },
-      { id: 'government-12', label: 'U.S. Government and Politics 12', oneOfCourseIds: ['77220'] },
+      { id: 'geography-9', label: 'Geography 9', oneOfCourseIds: ['77930', '77940 + 77941'] },
+      { id: 'us-history-10', label: 'U.S. History 10', oneOfCourseIds: ['77011 + 77012', '77391 + 77392'] },
+      { id: 'world-history-11', label: 'World History 11', oneOfCourseIds: ['77141 + 77142', '77383 + 77384'] },
+      { id: 'government-12', label: 'U.S. Government and Politics 12', oneOfCourseIds: ['77220', '77388'] },
     ],
   },
   {
@@ -100,7 +99,7 @@ export const graduationRequirements: GraduationCategory[] = [
     requiredCourseGroups: [
       { id: 'earth-science', label: 'Earth Science', oneOfCourseIds: ['75309 + 75310', '75307 + 75308'], courseNameContains: ['Earth Science'], requiredCredits: 1 },
       { id: 'chemistry', label: 'Chemistry', oneOfCourseIds: ['75475 + 75476', '75481 + 75482'], courseNameContains: ['Chemistry'], courseNameExcludes: ['Chemistry II'], requiredCredits: 1 },
-      { id: 'biology', label: 'Biology', oneOfCourseIds: ['75351 + 75352'], courseNameContains: ['Biology'], courseNameExcludes: ['Biology II'], requiredCredits: 1 },
+      { id: 'biology', label: 'Biology', oneOfCourseIds: ['75351 + 75352', '75371 + 75372'], courseNameContains: ['Biology'], courseNameExcludes: ['Biology II'], requiredCredits: 1 },
     ],
   },
   {
@@ -262,12 +261,43 @@ export function evaluateGraduationRequirements(
   }
   allocations.set('science', [...scienceByGroup.values()].flat())
 
+  // Keep course and requirement-group matches even when a category's credit
+  // allowance is full. Those courses still satisfy their named requirement;
+  // only their excess credit moves to the general elective pool.
+  const qualifyingSelections = new Map<string, { courseIds: Set<string>; groupIds: Set<string> }>()
+  for (const category of graduationRequirements) {
+    if (category.id === 'electives') continue
+    const courseIds = new Set<string>()
+    const groupIds = new Set<string>()
+    for (const item of allocations.get(category.id) ?? []) {
+      courseIds.add(normalizeId(item.courseId))
+      const group = item.requirementGroupId ? groupById.get(item.requirementGroupId) : groupByCourseId.get(normalizeId(item.courseId))
+      if (group) groupIds.add(group.id)
+    }
+    qualifyingSelections.set(category.id, { courseIds, groupIds })
+  }
+
+  for (const category of graduationRequirements) {
+    if (category.id === 'electives') continue
+    const countedCourses: CategoryResult['countedCourses'] = []
+    let remaining = category.requiredCredits
+    for (const item of allocations.get(category.id) ?? []) {
+      const allocated = Math.min(item.credits, remaining)
+      if (allocated > 0) countedCourses.push({ ...item, credits: allocated })
+      remaining = Math.max(0, remaining - allocated)
+      const excess = item.credits - allocated
+      if (excess > 0) allocations.get('electives')?.push({ ...item, credits: excess })
+    }
+    allocations.set(category.id, countedCourses)
+  }
+
   const categories = graduationRequirements.map((category): CategoryResult => {
     const countedCourses = allocations.get(category.id) ?? []
     const completedCredits = countedCourses.filter((course) => course.status === 'completed').reduce((sum, course) => sum + course.credits, 0)
     const plannedCredits = countedCourses.filter((course) => course.status !== 'completed').reduce((sum, course) => sum + course.credits, 0)
     const projectedCategoryCredits = completedCredits + plannedCredits
-    const selectedIds = new Set(countedCourses.map((course) => normalizeId(course.courseId)))
+    const selectedIds = qualifyingSelections.get(category.id)?.courseIds ?? new Set(countedCourses.map((course) => normalizeId(course.courseId)))
+    const selectedGroupIds = qualifyingSelections.get(category.id)?.groupIds ?? new Set(countedCourses.flatMap((course) => course.requirementGroupId ? [course.requirementGroupId] : []))
     const missingCourseGroups = (category.requiredCourseGroups ?? [])
       .flatMap((group) => {
         const namedOptions = catalog
@@ -279,10 +309,10 @@ export function evaluateGraduationRequirements(
           const remaining = Math.max(0, Math.round((group.requiredCredits - plannedGroupCredits) * 100) / 100)
           return remaining > 0 ? [`${group.label} (${remaining.toFixed(1)} credit${remaining === 1 ? '' : 's'} needed)`] : []
         }
-        return countedCourses.some((course) => course.requirementGroupId === group.id) || groupCourseIds.some((id) => selectedIds.has(id)) ? [] : [group.label]
+        return selectedGroupIds.has(group.id) || groupCourseIds.some((id) => selectedIds.has(id)) ? [] : [group.label]
       })
     const artCourseCount = category.artsCourseMinimum
-      ? new Set(countedCourses.map((course) => normalizeId(course.courseId))).size
+      ? (qualifyingSelections.get(category.id)?.courseIds.size ?? new Set(countedCourses.map((course) => normalizeId(course.courseId))).size)
       : undefined
     const warnings = category.id === 'arts' && artCourseCount !== undefined && artCourseCount < category.artsCourseMinimum!
       ? [`Choose at least ${category.artsCourseMinimum} different qualifying Arts courses.`]

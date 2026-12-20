@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "mathSequence": {
+    "noHighSchoolMathCompleted": {
+      "standard": [
+        { "grade": 9, "courseId": "74001+74002" },
+        { "grade": 10, "courseId": "74011+74012+74013" },
+        { "grade": 11, "courseId": "74031+74032" }
+      ],
+      "honors": [
+        { "grade": 9, "courseId": "74001+74002" },
+        { "grade": 10, "courseId": "74021+74022+74023" },
+        { "grade": 11, "courseId": "74041+74042" }
+      ]
+    },
+    "intermediateAlgebraCompleted": {
+      "standard": [
+        { "grade": 9, "courseId": "74011+74012+74013" },
+        { "grade": 10, "courseId": "74031+74032" }
+      ],
+      "honors": [
+        { "grade": 9, "courseId": "74021+74022+74023" },
+        { "grade": 10, "courseId": "74041+74042" }
+      ]
+    },
+    "geometryCompleted": {
+      "standard": [
+        { "grade": 9, "courseId": "74031+74032" }
+      ],
+      "honors": [
+        { "grade": 9, "courseId": "74041+74042" }
+      ]
+    }
+  },
+  "grades": {
+    "9": [
+      { "label": "English 9", "standard": ["73911 + 73912"], "advanced": ["73971 + 73972"] },
+      { "label": "Civics", "standard": ["77030"], "advanced": ["77040"] },
+      { "label": "Geography", "standard": ["77930"], "advanced": ["77940 + 77941"] },
+      { "label": "Earth Science", "standard": ["75309 + 75310"], "advanced": ["75307 + 75308"] },
+      { "label": "Physical Education I", "standard": ["71910"] }
+    ],
+    "10": [
+      { "label": "English 10", "standard": ["73021 + 73022"], "advanced": ["73071 + 73072"] },
+      { "label": "U.S. History 10", "standard": ["77011 + 77012"], "advanced": ["77391 + 77392"] },
+      { "label": "Chemistry", "standard": ["75475 + 75476"], "advanced": ["75481 + 75482"] },
+      { "label": "Physical Education II", "standard": ["71700"] },
+      { "label": "Health", "standard": ["71520"] }
+    ],
+    "11": [
+      { "label": "World History 11", "standard": ["77141 + 77142"], "advanced": ["77383 + 77384"] },
+      { "label": "Biology", "standard": ["75351 + 75352"], "advanced": ["75371 + 75372"] },
+      { "label": "Personal Money Management", "standard": ["70350"] }
+    ],
+    "12": [
+      { "label": "U.S. Government and Politics 12", "standard": ["77220"], "advanced": ["77388"] }
+    ]
+  }
+}

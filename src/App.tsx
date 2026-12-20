@@ -4,11 +4,12 @@ import { DragDropProvider, useDraggable, useDroppable } from '@dnd-kit/react'
 import { evaluateGraduationRequirements, graduationRequirements, type CourseworkRecord, type CustomCourse, type GraduationEvaluation } from './domain/graduationRequirements'
 import CourseworkManager from './CourseworkManager'
 import catalog from '../docs/2027-28_high_school_courses_cphs_only.json'
+import quickStartConfig from '../docs/quick-start-requirements.json'
 import './App.css'
 
 type Course = { id: string; name: string; description: string; prerequisites: string[]; lengthTrimesters: 1 | 2 | 3; grades?: number[]; subjectArea?: string; honors?: boolean; ib?: boolean; required?: boolean; elective?: boolean }
 type Selection = { instanceId: string; courseId?: string; customCourseId?: string }
-type Plan = { name: string; years: Record<number, Selection[]>; favorites: string[]; middleSchoolCourses: CourseworkRecord[]; offYearCourses: CourseworkRecord[]; customCourses: CustomCourse[] }
+type Plan = { name: string; years: Record<number, Selection[]>; favorites: string[]; middleSchoolCourses: CourseworkRecord[]; offYearCourses: CourseworkRecord[]; customCourses: CustomCourse[]; quickStartCompleted?: boolean }
 const courses = catalog as Course[]
 const courseNumber = (id: string) => {
   const match = id.match(/\d+/)
@@ -41,10 +42,23 @@ const requirementMatchForCourse = (course: Course) => {
 const requirementCategoryForTarget = (targetId: string) => graduationRequirements.find((category) => category.id === targetId || category.requiredCourseGroups?.some((group) => group.id === targetId))?.id ?? 'electives'
 const requirementCategoryForCourse = (course: Course) => requirementCategoryForTarget(requirementMatchForCourse(course))
 const requirementNameForCourse = (course: Course) => graduationRequirements.find((category) => category.id === requirementCategoryForCourse(course))?.name ?? 'Elective'
-const defaultPlan: Plan = { name: 'My graduation plan', years: { 9: [], 10: [], 11: [], 12: [] }, favorites: [], middleSchoolCourses: [], offYearCourses: [], customCourses: [] }
+const defaultPlan: Plan = { name: 'My graduation plan', years: { 9: [], 10: [], 11: [], 12: [] }, favorites: [], middleSchoolCourses: [], offYearCourses: [], customCourses: [], quickStartCompleted: false }
 type SavedPlan = { id: string; data: Plan }
 type PlanWorkspace = { activePlanId: string; plans: SavedPlan[] }
-const normalizePlan = (value: Partial<Plan>): Plan => ({ ...defaultPlan, ...value, years: { ...defaultPlan.years, ...value.years }, favorites: value.favorites ?? [], middleSchoolCourses: value.middleSchoolCourses ?? [], offYearCourses: value.offYearCourses ?? [], customCourses: value.customCourses ?? [] })
+const normalizePlan = (value: Partial<Plan>): Plan => {
+  const normalized: Plan = { ...defaultPlan, ...value, years: { ...defaultPlan.years, ...value.years }, favorites: value.favorites ?? [], middleSchoolCourses: value.middleSchoolCourses ?? [], offYearCourses: value.offYearCourses ?? [], customCourses: value.customCourses ?? [] }
+  const priorMathCourseIds: Record<string, string> = { 'intermediate-algebra': '74001+74002', geometry: '74011+74012+74013' }
+  const migratedRecords = normalized.middleSchoolCourses.filter((record) => record.timing === 'Middle school' && record.status === 'completed' && record.approvalStatus === 'submitted' && !!priorMathCourseIds[record.requirementTargetId ?? ''])
+  if (migratedRecords.length === 0) return normalized
+  const customCourses = [...normalized.customCourses]
+  for (const record of migratedRecords) {
+    const courseId = priorMathCourseIds[record.requirementTargetId!]
+    const course = courses.find((item) => item.id === courseId)
+    if (!course || customCourses.some((item) => item.catalogCourseId === course.id)) continue
+    customCourses.push({ id: crypto.randomUUID(), catalogCourseId: course.id, name: course.name, credits: credit(course), requirementTargetId: requirementMatchForCourse(course) })
+  }
+  return { ...normalized, customCourses, middleSchoolCourses: normalized.middleSchoolCourses.filter((record) => !migratedRecords.includes(record)) }
+}
 const loadWorkspace = (): PlanWorkspace => {
   try {
     const savedWorkspace = localStorage.getItem('grad-planner-v2')
@@ -79,7 +93,25 @@ function DraggableSelection({ id, data, label, className = '', children }: { id:
   return <div ref={setRef} className={`planned-course ${className} ${isDragging ? 'dragging' : ''} ${isDropTarget ? 'planned-drop-target' : ''}`}><button ref={handleRef} className="drag-handle planned-drag-handle" aria-label={label} title="Drag to reorder or move to another grade">⠿</button>{children}</div>
 }
 
-function yearFits(grade: number, items: Selection[], customCourses: CustomCourse[]) {
+function prerequisiteSequenceLength(courseId: string, grade: number, years: Record<number, Selection[]>, visiting = new Set<string>()): { trimesters: number; hasSameYearPrerequisite: boolean } {
+  const course = courses.find((entry) => normalizedId(entry.id) === normalizedId(courseId))
+  if (!course) return { trimesters: 0, hasSameYearPrerequisite: false }
+  if (visiting.has(course.id)) return { trimesters: course.lengthTrimesters, hasSameYearPrerequisite: false }
+  const currentLength = course.lengthTrimesters
+  if (course.prerequisites.length === 0) return { trimesters: currentLength, hasSameYearPrerequisite: false }
+  const hasEarlierPrerequisite = course.prerequisites.some((id) => gradeList.some((earlierGrade) => earlierGrade < grade && (years[earlierGrade] ?? []).some((selection) => selection.courseId && normalizedId(selection.courseId) === normalizedId(id))))
+  if (hasEarlierPrerequisite) return { trimesters: currentLength, hasSameYearPrerequisite: false }
+  const sameYearPrerequisites = course.prerequisites.filter((id) => (years[grade] ?? []).some((selection) => selection.courseId && normalizedId(selection.courseId) === normalizedId(id)))
+  if (sameYearPrerequisites.length === 0) return { trimesters: currentLength, hasSameYearPrerequisite: false }
+  const nextVisiting = new Set(visiting).add(course.id)
+  const prerequisitePaths = sameYearPrerequisites.map((id) => prerequisiteSequenceLength(id, grade, years, nextVisiting))
+  return {
+    trimesters: currentLength + Math.min(...prerequisitePaths.map((path) => path.trimesters)),
+    hasSameYearPrerequisite: true,
+  }
+}
+
+function yearFits(grade: number, items: Selection[], customCourses: CustomCourse[], years: Record<number, Selection[]>) {
   if (items.some((item) => {
     const course = item.courseId ? courses.find((entry) => entry.id === item.courseId) : undefined
     return course && !courseAllowedInGrade(course, grade)
@@ -112,25 +144,30 @@ function yearFits(grade: number, items: Selection[], customCourses: CustomCourse
     }
     return false
   }
-  return place(0)
+  if (!place(0)) return false
+  return items.every((item) => {
+    if (!item.courseId) return true
+    const sequence = prerequisiteSequenceLength(item.courseId, grade, years)
+    return !sequence.hasSameYearPrerequisite || sequence.trimesters <= 3
+  })
 }
 
 function GraduationRequirementsPanel({ evaluation, collapsed, onToggle }: { evaluation: GraduationEvaluation; collapsed: boolean; onToggle: () => void }) {
   if (collapsed) return <aside className="requirements-collapsed"><button className="collapsed-panel-toggle" onClick={onToggle} aria-label="Expand graduation requirements" title="Expand graduation requirements">⌃<span>Requirements</span></button></aside>
   const progress = Math.min(100, evaluation.projectedCreditsTotal / evaluation.requiredTotalCredits * 100)
   return <section className="graduation-requirements">
-    <div className="requirements-heading"><div><span className="eyebrow">GRADUATION REQUIREMENTS · 2027–28 GUIDE</span><h3>See what your plan covers</h3><p>Projected totals include approved completed and planned coursework. This is a planning aid, not an official graduation review.</p></div><div className="requirements-total"><strong>{evaluation.projectedCreditsTotal.toFixed(1)}<small> / {evaluation.requiredTotalCredits}</small></strong><span>{evaluation.completedCreditsTotal.toFixed(1)} completed · {evaluation.uniquePlannedCredits.toFixed(1)} planned</span></div><button className="collapse-panel-button" onClick={onToggle} aria-label="Collapse graduation requirements" title="Collapse graduation requirements">›</button></div>
+    <div className="requirements-heading"><div><span className="eyebrow">GRADUATION REQUIREMENTS · 2027–28 GUIDE</span><h3>See what your plan covers</h3><p>Credits are matched to the listed requirements. Confirm course approvals with your school counselor.</p></div><div className="requirements-total"><strong>{evaluation.projectedCreditsTotal.toFixed(1)}<small> / {evaluation.requiredTotalCredits}</small></strong><span>Credits counted toward requirements</span></div><button className="collapse-panel-button" onClick={onToggle} aria-label="Collapse graduation requirements" title="Collapse graduation requirements">›</button></div>
     <div className="requirements-total-progress"><ProgressBar now={progress} /><span>{Math.max(0, evaluation.remainingTotalCredits).toFixed(1)} credits to the minimum</span></div>
     <div className="requirement-grid">{evaluation.categories.map((category) => {
       const projected = category.completedCredits + category.plannedCredits
       return <details className={`requirement-card requirement-${category.id}`} key={category.id}>
-        <summary className="requirement-summary"><span className="requirement-name">{category.name}</span>{category.status === 'planned' && <span className="requirement-met-check" role="img" aria-label="Requirement covered by planned or completed coursework" title="Requirement covered by planned or completed coursework">✓</span>}<strong className="requirement-fraction">{projected.toFixed(1)} <span>/ {category.requiredCredits.toFixed(1)} cr.</span></strong></summary>
+        <summary className="requirement-summary"><span className="requirement-name">{category.name}</span>{category.status === 'planned' && <span className="requirement-met-check" role="img" aria-label="Requirement met" title="Requirement met">✓</span>}<strong className="requirement-fraction">{projected.toFixed(1)} <span>/ {category.requiredCredits.toFixed(1)} cr.</span></strong></summary>
         <div className="requirement-details">
-          <div className="requirement-credit-row"><strong>{projected.toFixed(1)} <span>/ {category.requiredCredits.toFixed(1)} credits</span></strong><span>{category.completedCredits.toFixed(1)} done · {category.plannedCredits.toFixed(1)} planned</span></div>
+          <div className="requirement-credit-row"><strong>{projected.toFixed(1)} <span>/ {category.requiredCredits.toFixed(1)} credits</span></strong></div>
           <ProgressBar now={Math.min(100, projected / category.requiredCredits * 100)} />
           {category.remainingCredits > 0 && <div className="requirement-gaps"><b>Still needed</b><span>{category.remainingCredits.toFixed(1)} credits{category.missingCourseGroups.length ? ` · ${category.missingCourseGroups.join(' · ')}` : ''}</span></div>}
           {category.warnings.map((warning) => <div className="requirement-warning" key={warning}>{warning}</div>)}
-          {category.countedCourses.length > 0 && <div className="counted-courses"><strong>{category.countedCourses.length} counted course{category.countedCourses.length === 1 ? '' : 's'}</strong><ul>{category.countedCourses.map((course, index) => <li key={`${course.instanceId}-${category.id}-${index}`}>{course.courseName} <span>{course.credits.toFixed(1)} cr. · {course.status === 'completed' ? 'completed' : course.status === 'in-progress' ? 'in progress' : 'planned'}</span></li>)}</ul></div>}
+          {category.countedCourses.length > 0 && <div className="counted-courses"><strong>{category.countedCourses.length} counted course{category.countedCourses.length === 1 ? '' : 's'}</strong><ul>{category.countedCourses.map((course, index) => <li key={`${course.instanceId}-${category.id}-${index}`}>{course.courseName} <span>{course.credits.toFixed(1)} cr.</span></li>)}</ul></div>}
         </div>
       </details>
     })}</div>
@@ -143,9 +180,13 @@ function App() {
   const [workspace, setWorkspace] = useState<PlanWorkspace>(loadWorkspace)
   const [planManagerOpen, setPlanManagerOpen] = useState(false)
   const [confirmDeletePlan, setConfirmDeletePlan] = useState(false)
+  const [quickStartOpen, setQuickStartOpen] = useState(false)
+  const [useAdvancedQuickStart, setUseAdvancedQuickStart] = useState(false)
+  const [middleSchoolMathCourses, setMiddleSchoolMathCourses] = useState<string[]>([])
   const [importError, setImportError] = useState('')
   const importInputRef = useRef<HTMLInputElement>(null)
   const plan = workspace.plans.find((entry) => entry.id === workspace.activePlanId)?.data ?? workspace.plans[0].data
+  const planHasCoursework = gradeList.some((grade) => (plan.years[grade] ?? []).length > 0) || plan.customCourses.length > 0 || plan.middleSchoolCourses.length > 0 || plan.offYearCourses.length > 0
   const [catalogCollapsed, setCatalogCollapsed] = useState(false)
   const [requirementsCollapsed, setRequirementsCollapsed] = useState(false)
   const [query, setQuery] = useState('')
@@ -157,13 +198,63 @@ function App() {
   const [tab, setTab] = useState<'planner' | 'shortlist'>('planner')
   const [planNameEdit, setPlanNameEdit] = useState(false)
   useEffect(() => { localStorage.setItem('grad-planner-v2', JSON.stringify(workspace)) }, [workspace])
+  useEffect(() => {
+    if (!plan.quickStartCompleted && !planHasCoursework) setQuickStartOpen(true)
+    else setQuickStartOpen(false)
+  }, [workspace.activePlanId, plan.quickStartCompleted, planHasCoursework])
   const update = (next: Plan) => setWorkspace((current) => ({ ...current, plans: current.plans.map((entry) => entry.id === current.activePlanId ? { ...entry, data: next } : entry) }))
+  const finishQuickStart = (addSuggestedCourses: boolean) => {
+    const years = Object.fromEntries(gradeList.map((grade) => [grade, [...(plan.years[grade] ?? [])]])) as Record<number, Selection[]>
+    const customCourses = [...plan.customCourses]
+    if (addSuggestedCourses) {
+      for (const grade of gradeList) {
+        const suggestions = quickStartConfig.grades[String(grade) as keyof typeof quickStartConfig.grades]
+        for (const suggestion of suggestions) {
+          const ids = useAdvancedQuickStart && 'advanced' in suggestion ? suggestion.advanced : suggestion.standard
+          for (const courseId of ids) {
+            if (!courses.some((course) => course.id === courseId)) continue
+            if (!years[grade].some((selection) => selection.courseId === courseId)) years[grade].push({ instanceId: crypto.randomUUID(), courseId })
+          }
+        }
+      }
+      const mathPlacementKey = middleSchoolMathCourses.includes('geometry')
+        ? 'geometryCompleted'
+        : middleSchoolMathCourses.includes('intermediate-algebra')
+          ? 'intermediateAlgebraCompleted'
+          : 'noHighSchoolMathCompleted'
+      const mathCourses = quickStartConfig.mathSequence[mathPlacementKey][useAdvancedQuickStart ? 'honors' : 'standard']
+      for (const placement of mathCourses) {
+        if (!courses.some((course) => course.id === placement.courseId)) continue
+        if (!years[placement.grade].some((selection) => selection.courseId === placement.courseId)) years[placement.grade].push({ instanceId: crypto.randomUUID(), courseId: placement.courseId })
+      }
+      const completedMathCourses = [
+        ...(middleSchoolMathCourses.includes('intermediate-algebra') ? ['74001+74002'] : []),
+        ...(middleSchoolMathCourses.includes('geometry') ? ['74011+74012+74013'] : []),
+      ]
+      for (const courseId of completedMathCourses) {
+        const course = courses.find((item) => item.id === courseId)
+        if (!course || customCourses.some((item) => item.catalogCourseId === courseId)) continue
+        customCourses.push({
+          id: crypto.randomUUID(),
+          catalogCourseId: course.id,
+          name: course.name,
+          credits: credit(course),
+          requirementTargetId: requirementMatchForCourse(course),
+        })
+      }
+    }
+    update({ ...plan, years, customCourses, quickStartCompleted: true })
+    setQuickStartOpen(false)
+  }
   const switchPlan = (id: string) => setWorkspace((current) => ({ ...current, activePlanId: id }))
   const createPlan = () => {
     const id = crypto.randomUUID()
     const data = { ...defaultPlan, name: `Plan ${workspace.plans.length + 1}` }
     setWorkspace((current) => ({ activePlanId: id, plans: [...current.plans, { id, data }] }))
     setPlanManagerOpen(false)
+    setUseAdvancedQuickStart(false)
+    setMiddleSchoolMathCourses([])
+    setQuickStartOpen(true)
   }
   const duplicatePlan = () => {
     const id = crypto.randomUUID()
@@ -316,12 +407,16 @@ function App() {
       moveSelectionToPosition(source.fromGrade, source.instanceId, target.grade, target.instanceId)
       return
     }
-    if (target.kind !== 'grade' || typeof target.grade !== 'number') return
+    // Planned course cards are higher priority drop targets inside each year.
+    // Treat one as the destination year when the dragged item comes from the
+    // catalog or Other courses; otherwise a populated year swallows the drop.
+    const destinationGrade = target.kind === 'grade' || target.kind === 'planned-target' ? target.grade : undefined
+    if (typeof destinationGrade !== 'number') return
     if (source.kind === 'catalog' && typeof source.courseId === 'string') {
       const course = courses.find((item) => item.id === source.courseId)
-      if (course) addCourse(course, target.grade)
+      if (course) addCourse(course, destinationGrade)
     } else if (source.kind === 'custom-course' && typeof source.customCourseId === 'string') {
-      addOtherCourseToGrade(source.customCourseId, target.grade)
+      addOtherCourseToGrade(source.customCourseId, destinationGrade)
     } else if (source.kind === 'selection' && typeof source.instanceId === 'string' && typeof source.fromGrade === 'number') {
       const selection = plan.years[source.fromGrade].find((item) => item.instanceId === source.instanceId)
       if (!selection) return
@@ -349,6 +444,22 @@ function App() {
         <Button variant="outline-dark" className="print-button" onClick={() => window.print()}><span>↥</span> Print plan</Button>
       </div>
     </header>
+    <Modal show={quickStartOpen} onHide={() => finishQuickStart(false)} centered>
+      <Modal.Header closeButton><div><div className="eyebrow">QUICK START</div><Modal.Title>Start with suggested courses?</Modal.Title></div></Modal.Header>
+      <Modal.Body>
+        <p>We can add suggested courses for Grades 9–12 to the matching years. You can edit or remove any course afterward.</p>
+        <fieldset className="mb-3"><legend className="fs-6">Have you completed either of these high-school math courses in middle school?</legend>
+          <Form.Check type="checkbox" id="quick-start-ms-intermediate-algebra" className="mb-2" label="HS Intermediate Algebra" checked={middleSchoolMathCourses.includes('intermediate-algebra')} onChange={(event) => setMiddleSchoolMathCourses((current) => event.target.checked ? [...current, 'intermediate-algebra'] : current.filter((course) => course !== 'intermediate-algebra'))} />
+          <Form.Check type="checkbox" id="quick-start-ms-geometry" label="HS Geometry with College Foundations" checked={middleSchoolMathCourses.includes('geometry')} onChange={(event) => setMiddleSchoolMathCourses((current) => event.target.checked ? [...current, 'geometry'] : current.filter((course) => course !== 'geometry'))} />
+          <small className="text-muted">Select both if you completed both; leave unchecked if neither. Selected courses are added to Other courses and count toward math requirements.</small>
+        </fieldset>
+        <fieldset><legend className="fs-6">Which course level would you prefer?</legend>
+          <Form.Check type="radio" id="quick-start-standard" name="quick-start-level" className="mb-2" label="Standard math courses" checked={!useAdvancedQuickStart} onChange={() => setUseAdvancedQuickStart(false)} />
+          <Form.Check type="radio" id="quick-start-advanced" name="quick-start-level" label="Honors math, and Honors/AP/IB options where available" checked={useAdvancedQuickStart} onChange={() => setUseAdvancedQuickStart(true)} />
+        </fieldset>
+      </Modal.Body>
+      <Modal.Footer><Button variant="light" onClick={() => finishQuickStart(false)}>Start with an empty plan</Button><Button className="add-primary" onClick={() => finishQuickStart(true)}>Add suggested courses</Button></Modal.Footer>
+    </Modal>
     <Modal show={planManagerOpen} onHide={() => { setPlanManagerOpen(false); setConfirmDeletePlan(false) }} centered>
       <Modal.Header closeButton><div><div className="eyebrow">GRADPATH</div><Modal.Title>{confirmDeletePlan ? 'Delete plan?' : 'Manage plans'}</Modal.Title></div></Modal.Header>
       <Modal.Body className="plan-manager">
@@ -371,7 +482,7 @@ function App() {
           <div className="course-results">{results.map((course) => <article className={`course-result requirement-course requirement-${requirementCategoryForCourse(course)}`} key={course.id}><DragHandle id={`catalog-${course.id}`} data={{ kind: 'catalog', courseId: course.id }} label={`Drag ${course.name} to a grade`} /><button className="course-info" onClick={() => setSelectedCourse(course)}><span className="course-result-heading"><span className="course-id">{course.id}</span><span className={`course-category-badge requirement-${requirementCategoryForCourse(course)}`}>{requirementNameForCourse(course)}</span>{course.honors && <span className="honors-course-badge" role="img" aria-label="Honors course" title="Honors course">H</span>}{course.ib && <span className="ib-course-badge" role="img" aria-label="International Baccalaureate course" title="International Baccalaureate course">IB</span>}</span><strong>{course.name}</strong><span className="course-meta">{course.lengthTrimesters} trimester{course.lengthTrimesters > 1 ? 's' : ''} <i>·</i> {credit(course).toFixed(1)} credits</span></button><button className={`star-btn ${plan.favorites.includes(course.id) ? 'starred' : ''}`} aria-label={`${plan.favorites.includes(course.id) ? 'Remove' : 'Add'} ${course.name} ${plan.favorites.includes(course.id) ? 'from' : 'to'} shortlist`} onClick={() => toggleFavorite(course.id)}>{plan.favorites.includes(course.id) ? '★' : '☆'}</button><Button size="sm" className="add-course" onClick={() => typeof targetGrade === 'number' ? addCourse(course, targetGrade) : setSelectedCourse(course)} aria-label={typeof targetGrade === 'number' ? `Add ${course.name} to grade ${targetGrade}` : `Choose a grade for ${course.name}`}>+</Button></article>)}{results.length === 0 && <div className="empty-results">{shortlistOnly ? 'No saved courses yet. Star a course to keep it here.' : 'No courses match that search.'}</div>}</div>
           <div className="catalog-foot"><span className="drag-instructions">⠿ Drag a course to a grade · {targetGrade === 'all' ? '+ choose a grade' : `+ quick-adds to Grade ${targetGrade}`}</span><span>{targetGrade === 'all' ? 'All grades shows the full catalog' : 'Grade filter shows courses with listed eligibility'}</span></div></>}
         </aside>
-        <section className="plan-panel"><div className="plan-heading"><div><span className="eyebrow">FOUR-YEAR OVERVIEW</span><h2>{plan.name}</h2></div><button className="text-action" onClick={() => setPlanNameEdit(true)}>✎ Rename plan</button></div><div className="plan-columns"><div className="year-grid">{gradeList.map((grade) => { const selections = plan.years[grade] ?? []; const fits = yearFits(grade, selections, plan.customCourses); const gradeIssues = selections.some((selection) => { const course = courses.find((c) => c.id === selection.courseId); return course && !courseAllowedInGrade(course, grade) }); const creditTotal = selections.reduce((sum, selection) => { const c = courses.find((course) => course.id === selection.courseId); const custom = plan.customCourses.find((item) => item.id === selection.customCourseId); return sum + (c ? credit(c) : custom?.credits ?? 0) }, 0); return <DropYear grade={grade} className="year-card" key={grade}><div className="year-top"><div><span className="year-label">YEAR {grade - 8}</span><h3>Grade {grade}</h3></div><span className="year-credit">{creditTotal.toFixed(1)} <small>CR</small></span></div><div className="year-meter"><span style={{ width: `${Math.min(100, (selections.reduce((s, i) => s + (courses.find((c) => c.id === i.courseId)?.lengthTrimesters ?? Math.round((plan.customCourses.find((item) => item.id === i.customCourseId)?.credits ?? 0.5) * 2)), 0) / 15) * 100)}%` }} /></div><div className="year-capacity">{selections.length} course{selections.length !== 1 ? 's' : ''}<span>15 trimester slots</span></div><div className="year-course-list">{selections.map((selection) => { const course = courses.find((c) => c.id === selection.courseId); const custom = plan.customCourses.find((item) => item.id === selection.customCourseId); if (!course && !custom) return null; const courseName = course?.name ?? custom!.name; const courseId = course?.id ?? 'Custom course'; const courseCredits = course ? credit(course) : custom!.credits; const missing = course ? prerequisiteMissing(course, grade) : []; const wrongGrade = !!course && !courseAllowedInGrade(course, grade); const repeated = gradeList.some((g) => g !== grade && plan.years[g].some((x) => course ? x.courseId === course.id : x.customCourseId === custom!.id)) || selections.filter((x) => course ? x.courseId === course.id : x.customCourseId === custom!.id).length > 1; return <DraggableSelection id={`selection-${selection.instanceId}`} data={{ kind: 'selection', instanceId: selection.instanceId, fromGrade: grade }} label={`Drag ${courseName} to reorder or move to another grade`} className={`requirement-course requirement-${requirementCategoryForTarget(course ? requirementMatchForCourse(course) : custom!.requirementTargetId)}`} key={selection.instanceId}><button className={`planned-course-info requirement-course requirement-${requirementCategoryForTarget(course ? requirementMatchForCourse(course) : custom!.requirementTargetId)}`} onClick={() => { if (course) setSelectedCourse(course); else if (custom?.catalogCourseId) setSelectedCourse(courses.find((item) => item.id === custom.catalogCourseId) ?? null); else if (custom) setEditingCustomCourse(custom) }}><span className="planned-course-code"><span>{courseId}</span>{course?.honors && <span className="honors-course-badge" role="img" aria-label="Honors course" title="Honors course">H</span>}{course?.ib && <span className="ib-course-badge" role="img" aria-label="International Baccalaureate course" title="International Baccalaureate course">IB</span>}</span><strong>{courseName}</strong><small>{courseCredits.toFixed(1)} cr.</small></button>{custom?.notes && <div className="planned-custom-notes">{custom.notes}</div>}<button className="remove-course" aria-label={`Remove ${courseName} from grade ${grade}`} onClick={() => removeCourse(grade, selection.instanceId)}>×</button>{wrongGrade && <div className="course-warning grade-warning" role="alert">Listed for {gradeRangeLabel(course!.grades!)}; Grade {grade} is outside that range.</div>}{missing.length > 0 && <div className="course-warning">No listed prerequisite option planned in grade {grade} or earlier: {missing.map((id) => courses.find((item) => item.id === id)?.name ?? id).join(" / ")}</div>}{repeated && <div className="course-warning">Repeated course · credit needs review</div>}</DraggableSelection> })}{selections.length === 0 && <div className="year-empty"><span>＋</span><p>Drop a course here</p><small>or use Add in the catalog</small></div>}</div><div className={`fit-note ${fits ? 'fit' : 'over'}`}><span>{fits ? '✓' : '!'}</span>{gradeIssues ? 'Course year restriction needs attention' : fits ? 'Schedule appears feasible' : 'Selections may not fit'}</div></DropYear> })}</div>
+        <section className="plan-panel"><div className="plan-heading"><div><span className="eyebrow">FOUR-YEAR OVERVIEW</span><h2>{plan.name}</h2></div><button className="text-action" onClick={() => setPlanNameEdit(true)}>✎ Rename plan</button></div><div className="plan-columns"><div className="year-grid">{gradeList.map((grade) => { const selections = plan.years[grade] ?? []; const sequenceIssues = selections.some((selection) => { if (!selection.courseId) return false; const sequence = prerequisiteSequenceLength(selection.courseId, grade, plan.years); return sequence.hasSameYearPrerequisite && sequence.trimesters > 3 }); const fits = yearFits(grade, selections, plan.customCourses, plan.years); const gradeIssues = selections.some((selection) => { const course = courses.find((c) => c.id === selection.courseId); return course && !courseAllowedInGrade(course, grade) }); const creditTotal = selections.reduce((sum, selection) => { const c = courses.find((course) => course.id === selection.courseId); const custom = plan.customCourses.find((item) => item.id === selection.customCourseId); return sum + (c ? credit(c) : custom?.credits ?? 0) }, 0); return <DropYear grade={grade} className="year-card" key={grade}><div className="year-top"><div><span className="year-label">YEAR {grade - 8}</span><h3>Grade {grade}</h3></div><span className="year-credit">{creditTotal.toFixed(1)} <small>CR</small></span></div><div className="year-meter"><span style={{ width: `${Math.min(100, (selections.reduce((s, i) => s + (courses.find((c) => c.id === i.courseId)?.lengthTrimesters ?? Math.round((plan.customCourses.find((item) => item.id === i.customCourseId)?.credits ?? 0.5) * 2)), 0) / 15) * 100)}%` }} /></div><div className="year-capacity">{selections.length} course{selections.length !== 1 ? 's' : ''}<span>7.5 credits max</span></div><div className="year-course-list">{selections.map((selection) => { const course = courses.find((c) => c.id === selection.courseId); const custom = plan.customCourses.find((item) => item.id === selection.customCourseId); if (!course && !custom) return null; const courseName = course?.name ?? custom!.name; const courseId = course?.id ?? 'Custom course'; const courseCredits = course ? credit(course) : custom!.credits; const missing = course ? prerequisiteMissing(course, grade) : []; const sequence = course ? prerequisiteSequenceLength(course.id, grade, plan.years) : null; const wrongGrade = !!course && !courseAllowedInGrade(course, grade); const repeated = gradeList.some((g) => g !== grade && plan.years[g].some((x) => course ? x.courseId === course.id : x.customCourseId === custom!.id)) || selections.filter((x) => course ? x.courseId === course.id : x.customCourseId === custom!.id).length > 1; return <DraggableSelection id={`selection-${selection.instanceId}`} data={{ kind: 'selection', instanceId: selection.instanceId, fromGrade: grade }} label={`Drag ${courseName} to reorder or move to another grade`} className={`requirement-course requirement-${requirementCategoryForTarget(course ? requirementMatchForCourse(course) : custom!.requirementTargetId)}`} key={selection.instanceId}><button className={`planned-course-info requirement-course requirement-${requirementCategoryForTarget(course ? requirementMatchForCourse(course) : custom!.requirementTargetId)}`} onClick={() => { if (course) setSelectedCourse(course); else if (custom?.catalogCourseId) setSelectedCourse(courses.find((item) => item.id === custom.catalogCourseId) ?? null); else if (custom) setEditingCustomCourse(custom) }}><span className="planned-course-code"><span>{courseId}</span>{course?.honors && <span className="honors-course-badge" role="img" aria-label="Honors course" title="Honors course">H</span>}{course?.ib && <span className="ib-course-badge" role="img" aria-label="International Baccalaureate course" title="International Baccalaureate course">IB</span>}</span><strong>{courseName}</strong><small>{courseCredits.toFixed(1)} cr.</small></button>{custom?.notes && <div className="planned-custom-notes">{custom.notes}</div>}<button className="remove-course" aria-label={`Remove ${courseName} from grade ${grade}`} onClick={() => removeCourse(grade, selection.instanceId)}>×</button>{wrongGrade && <div className="course-warning grade-warning" role="alert">Listed for {gradeRangeLabel(course!.grades!)}; Grade {grade} is outside that range.</div>}{missing.length > 0 && <div className="course-warning">No listed prerequisite option planned in grade {grade} or earlier: {missing.map((id) => courses.find((item) => item.id === id)?.name ?? id).join(" / ")}</div>}{sequence?.hasSameYearPrerequisite && sequence.trimesters > 3 && <div className="course-warning" role="alert">The prerequisite sequence needs {sequence.trimesters} trimesters, but a school year has only 3. Plan the prerequisite in an earlier grade.</div>}{repeated && <div className="course-warning">Repeated course · credit needs review</div>}</DraggableSelection> })}{selections.length === 0 && <div className="year-empty"><span>＋</span><p>Drop a course here</p><small>or use Add in the catalog</small></div>}</div><div className={`fit-note ${fits ? 'fit' : 'over'}`}><span>{fits ? '✓' : '!'}</span>{gradeIssues ? 'Course year restriction needs attention' : sequenceIssues ? 'Prerequisite sequence exceeds three trimesters' : fits ? 'Schedule appears feasible' : 'Selections may not fit'}</div></DropYear> })}</div>
           <CourseworkManager middleSchoolCourses={plan.middleSchoolCourses} offYearCourses={plan.offYearCourses} customCourses={otherCoursesNotInPlan} editingCourse={editingCustomCourse} onAdd={addCustomCourse} onUpdateCustom={(id, course) => update({ ...plan, customCourses: plan.customCourses.map((item) => item.id === id ? { ...item, ...course } : item) })} onEditCustom={setEditingCustomCourse} onViewCatalogCourse={(id) => setSelectedCourse(courses.find((item) => item.id === id) ?? null)} onRemoveCustom={removeCustomCourse} onRemoveLegacy={removeCoursework} />
           </div>
         </section>
