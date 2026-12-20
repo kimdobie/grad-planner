@@ -1,0 +1,2933 @@
+[
+  {
+    "id": "71330",
+    "name": "Ceramics I",
+    "prerequisites": [],
+    "description": "Basic ceramic design; creative problem solving; hand-building construction; basic wheel throwing; glazing techniques; aesthetics and art criticism.",
+    "lengthTrimesters": 1,
+    "subjectArea": "Art",
+    "elective": true
+  },
+  {
+    "id": "71340",
+    "name": "Ceramics II",
+    "prerequisites": [
+      "71330"
+    ],
+    "description": "Advanced ceramic design, hand building, wheel throwing and glazing; functional forms; aesthetics and art criticism.",
+    "lengthTrimesters": 1,
+    "subjectArea": "Art",
+    "elective": true
+  },
+  {
+    "id": "71373",
+    "name": "Ceramics III",
+    "prerequisites": [
+      "71340"
+    ],
+    "description": "Additional coursework for greater depth in studio discipline; art history, aesthetics and art production.",
+    "lengthTrimesters": 3,
+    "subjectArea": "Art",
+    "elective": true
+  },
+  {
+    "id": "71367",
+    "name": "Computer Art I",
+    "prerequisites": [],
+    "description": "Creative/artistic applications of computer art and technology; elements of art and principles of design; computer, software, visual composition, creative expression and communication skills.",
+    "lengthTrimesters": 1,
+    "subjectArea": "Art",
+    "elective": true
+  },
+  {
+    "id": "71369",
+    "name": "Computer Art II",
+    "prerequisites": [
+      "71367"
+    ],
+    "description": "Advanced computer graphics projects demonstrating personal voice, creativity and aesthetic design; analysis and evaluation using industry-standard software.",
+    "lengthTrimesters": 1,
+    "subjectArea": "Art",
+    "elective": true
+  },
+  {
+    "id": "71366",
+    "name": "Digital Filmmaking I",
+    "prerequisites": [],
+    "description": "Creative applications of film/cinema and technology; elements of art and principles of design; digital video, camera, sound recording, composition and editing.",
+    "lengthTrimesters": 1,
+    "subjectArea": "Art",
+    "elective": true
+  },
+  {
+    "id": "71368",
+    "name": "Digital Filmmaking II",
+    "prerequisites": [
+      "71366"
+    ],
+    "description": "Advanced digital filmmaking aligned with Minnesota Media Arts standards; personal voice, editing, production, presentation and evaluation.",
+    "lengthTrimesters": 1,
+    "subjectArea": "Art",
+    "elective": true
+  },
+  {
+    "id": "71420",
+    "name": "Drawing I",
+    "prerequisites": [],
+    "description": "Basic observation, proportion, perspective, shading, pencil, ink, conte pastel and charcoal; drawing from life; art history, aesthetics and criticism.",
+    "lengthTrimesters": 1,
+    "subjectArea": "Art",
+    "elective": true
+  },
+  {
+    "id": "71430",
+    "name": "Drawing II",
+    "prerequisites": [
+      "71420"
+    ],
+    "description": "Expand drawing skills in color, composition and figure drawing; pencil, pastel and color work; draw from life and imagination.",
+    "lengthTrimesters": 1,
+    "subjectArea": "Art",
+    "elective": true
+  },
+  {
+    "id": "71371",
+    "name": "Drawing III",
+    "prerequisites": [
+      "71430"
+    ],
+    "description": "Additional coursework for greater depth in studio discipline; art history, aesthetics and art production.",
+    "lengthTrimesters": 3,
+    "subjectArea": "Art",
+    "elective": true
+  },
+  {
+    "id": "71341",
+    "name": "Jewelry and Craft Design I",
+    "prerequisites": [],
+    "description": "Create wearable/usable art; jewelry techniques; bookmaking; fiber and sculpture construction; world history of jewelry and craft design.",
+    "lengthTrimesters": 1,
+    "subjectArea": "Art",
+    "elective": true
+  },
+  {
+    "id": "71342",
+    "name": "Jewelry and Craft Design II",
+    "prerequisites": [
+      "71341"
+    ],
+    "description": "Greater depth in jewelry and craft design/production; art history, aesthetics and art production.",
+    "lengthTrimesters": 3,
+    "subjectArea": "Art",
+    "elective": true
+  },
+  {
+    "id": "71440",
+    "name": "Painting I",
+    "prerequisites": [],
+    "description": "Basic painting techniques; color theory; watercolor and acrylic; aesthetics and art criticism.",
+    "lengthTrimesters": 1,
+    "subjectArea": "Art",
+    "elective": true
+  },
+  {
+    "id": "71450",
+    "name": "Painting II",
+    "prerequisites": [
+      "71440"
+    ],
+    "description": "Refine Painting I skills; modern artists; art history, aesthetics, criticism and self-expression.",
+    "lengthTrimesters": 1,
+    "subjectArea": "Art",
+    "elective": true
+  },
+  {
+    "id": "71372",
+    "name": "Painting III",
+    "prerequisites": [
+      "71450"
+    ],
+    "description": "Additional studio depth; art history, aesthetics and art production.",
+    "lengthTrimesters": 3,
+    "subjectArea": "Art",
+    "elective": true
+  },
+  {
+    "id": "71460",
+    "name": "Sculpture I",
+    "prerequisites": [],
+    "description": "3-D art forms; media, form and mass; sculptors and sculpture history; aesthetics and art criticism.",
+    "lengthTrimesters": 1,
+    "subjectArea": "Art",
+    "elective": true
+  },
+  {
+    "id": "71470",
+    "name": "Sculpture II",
+    "prerequisites": [
+      "71460"
+    ],
+    "description": "Theme-based 3-D work; refinement and exploration of techniques; noted sculptors; aesthetics and criticism.",
+    "lengthTrimesters": 1,
+    "subjectArea": "Art",
+    "elective": true
+  },
+  {
+    "id": "71374",
+    "name": "Sculpture III",
+    "prerequisites": [
+      "71470"
+    ],
+    "description": "Additional studio depth; art history, aesthetics and art production.",
+    "lengthTrimesters": 3,
+    "subjectArea": "Art",
+    "elective": true
+  },
+  {
+    "id": "70360",
+    "name": "Computer Applications",
+    "prerequisites": [],
+    "description": "Create Word documents with tables of contents/lists/tables; Excel financial functions, data tables and charts; PowerPoint themes, animation and transitions.",
+    "lengthTrimesters": 1,
+    "subjectArea": "Business and Marketing Education",
+    "elective": true
+  },
+  {
+    "id": "70375",
+    "name": "Computer Programming",
+    "prerequisites": [],
+    "description": "Write Java programs; design/implement code; develop problem-solving and logical thinking; explore computer science careers.",
+    "lengthTrimesters": 1,
+    "subjectArea": "Business and Marketing Education",
+    "elective": true
+  },
+  {
+    "id": "71635 + 71636 + 71637",
+    "name": "IB Visual Arts SL",
+    "prerequisites": [],
+    "description": "Advanced college-preparatory study; describe artwork in differing contexts; experiment with media/materials/techniques; critically analyze artwork; SL exam.",
+    "lengthTrimesters": 3,
+    "subjectArea": "Art",
+    "honors": true,
+    "ib": true,
+    "elective": true
+  },
+  {
+    "id": "70430",
+    "name": "Accounting I",
+    "prerequisites": [],
+    "description": "Maintain service-business accounting records; complete accounting cycle and financial statements.",
+    "lengthTrimesters": 1,
+    "subjectArea": "Business and Marketing Education",
+    "elective": true
+  },
+  {
+    "id": "70440",
+    "name": "Accounting II",
+    "prerequisites": [
+      "70430"
+    ],
+    "description": "Maintain retail-business records; payroll; specialized journals.",
+    "lengthTrimesters": 1,
+    "subjectArea": "Business and Marketing Education",
+    "elective": true
+  },
+  {
+    "id": "70380",
+    "name": "AP Computer Science",
+    "prerequisites": [
+      "70375"
+    ],
+    "description": "Advanced programming design, problem solving and methods.",
+    "lengthTrimesters": 1,
+    "subjectArea": "Business and Marketing Education",
+    "honors": true,
+    "elective": true
+  },
+  {
+    "id": "70310",
+    "name": "Keyboarding",
+    "prerequisites": [],
+    "description": "Keying documents for college/career; speed, accuracy and technique; business documents.",
+    "lengthTrimesters": 1,
+    "subjectArea": "Business and Marketing Education",
+    "elective": true
+  },
+  {
+    "id": "70350",
+    "name": "Personal Money Management",
+    "prerequisites": [],
+    "description": "",
+    "lengthTrimesters": 1,
+    "subjectArea": "Business and Marketing Education",
+    "grades": [
+      10,
+      11,
+      12
+    ]
+  },
+  {
+    "id": "70386",
+    "name": "Social Media Marketing and Web Design",
+    "prerequisites": [],
+    "description": "Explore online marketing tools and graphic/web design; create professional, current, usable multi-page websites.",
+    "lengthTrimesters": 1,
+    "subjectArea": "Business and Marketing Education",
+    "elective": true
+  },
+  {
+    "id": "70390",
+    "name": "Video Game Design and Marketing",
+    "prerequisites": [],
+    "description": "Programming concepts; Unity and C# for 2D/3D games; advertising and packaging.",
+    "lengthTrimesters": 1,
+    "subjectArea": "Business and Marketing Education",
+    "elective": true
+  },
+  {
+    "id": "70385",
+    "name": "Web Page Coding for Business",
+    "prerequisites": [],
+    "description": "Web design concepts for practical business websites; basic graphic design.",
+    "lengthTrimesters": 1,
+    "subjectArea": "Business and Marketing Education",
+    "elective": true
+  },
+  {
+    "id": "70620",
+    "name": "Advertising And Sales",
+    "prerequisites": [],
+    "description": "",
+    "lengthTrimesters": 1,
+    "subjectArea": "Business and Marketing Education"
+  },
+  {
+    "id": "70510",
+    "name": "Business Management",
+    "prerequisites": [],
+    "description": "",
+    "lengthTrimesters": 1,
+    "subjectArea": "Business and Marketing Education"
+  },
+  {
+    "id": "70540",
+    "name": "Entrepreneurship",
+    "prerequisites": [],
+    "description": "",
+    "lengthTrimesters": 1,
+    "subjectArea": "Business and Marketing Education"
+  },
+  {
+    "id": "70545",
+    "name": "Honors Building Wealth",
+    "prerequisites": [],
+    "description": "",
+    "lengthTrimesters": 1,
+    "honors": true,
+    "subjectArea": "Business and Marketing Education"
+  },
+  {
+    "id": "70421",
+    "name": "Hospitality And Tourism",
+    "prerequisites": [],
+    "description": "",
+    "lengthTrimesters": 1,
+    "subjectArea": "Business and Marketing Education"
+  },
+  {
+    "id": "70521+70522+70523",
+    "name": "Ib Business Management Sl",
+    "prerequisites": [],
+    "description": "",
+    "lengthTrimesters": 3,
+    "ib": true,
+    "subjectArea": "Business and Marketing Education"
+  },
+  {
+    "id": "70610",
+    "name": "Marketing",
+    "prerequisites": [],
+    "description": "",
+    "lengthTrimesters": 1,
+    "subjectArea": "Business and Marketing Education"
+  },
+  {
+    "id": "75450",
+    "name": "Animal Management",
+    "prerequisites": [],
+    "description": "Animal science industry and companion/recreational animals.",
+    "lengthTrimesters": 1,
+    "subjectArea": "CTE – Agriculture",
+    "elective": true
+  },
+  {
+    "id": "70215 + 70216 + 70217",
+    "name": "Honors Business Internship Program Seminar",
+    "prerequisites": [],
+    "description": "Paid business career experience; leadership, business/computer skills, service, career development, communication and financial literacy.",
+    "lengthTrimesters": 3,
+    "subjectArea": "Business and Marketing Education",
+    "honors": true,
+    "elective": true
+  },
+  {
+    "id": "70225 + 70226 + 70227",
+    "name": "Honors Business Job",
+    "prerequisites": [],
+    "description": "Paid business career experience; leadership, business/computer skills, service, career development, communication and financial literacy.",
+    "lengthTrimesters": 3,
+    "subjectArea": "Business and Marketing Education",
+    "honors": true,
+    "elective": true
+  },
+  {
+    "id": "70245+70246+70247",
+    "name": "Honors Marketing And Management Job",
+    "prerequisites": [],
+    "description": "",
+    "lengthTrimesters": 3,
+    "honors": true,
+    "subjectArea": "Business and Marketing Education"
+  },
+  {
+    "id": "75451",
+    "name": "Pre-Vet Animal Science",
+    "prerequisites": [],
+    "description": "Veterinary/animal science pathway: anatomy, physiology, pathology, reproduction, nutrition and careers.",
+    "lengthTrimesters": 1,
+    "subjectArea": "CTE – Agriculture",
+    "elective": true
+  },
+  {
+    "id": "75452",
+    "name": "College Honors Animal Science",
+    "prerequisites": [
+      "75451",
+      "75450"
+    ],
+    "description": "University of Minnesota ANSC 1101; genetics, physiology, nutrition, animal production systems, animal agriculture issues; successful completion earns four semester credits.",
+    "lengthTrimesters": 1,
+    "subjectArea": "CTE – Agriculture",
+    "honors": true,
+    "elective": true
+  },
+  {
+    "id": "75507",
+    "name": "Floriculture",
+    "prerequisites": [],
+    "description": "Floral design through construction of arrangements and corsages.",
+    "lengthTrimesters": 1,
+    "subjectArea": "CTE – Agriculture",
+    "elective": true
+  },
+  {
+    "id": "75542",
+    "name": "Greenhouse Management",
+    "prerequisites": [],
+    "description": "Propagation, growth, marketing and sale of greenhouse crops.",
+    "lengthTrimesters": 1,
+    "subjectArea": "CTE – Agriculture",
+    "elective": true
+  },
+  {
+    "id": "78640",
+    "name": "Investigating Careers",
+    "prerequisites": [],
+    "description": "Career trends; postsecondary planning/admissions/financial aid; job skills; self-assessment; career research; personal portfolio.",
+    "lengthTrimesters": 1,
+    "subjectArea": "CTE – Career-Ready Practices",
+    "elective": true
+  },
+  {
+    "id": "75501",
+    "name": "Plant Science",
+    "prerequisites": [],
+    "description": "Green industry: careers, plant pathology, physiology and reproduction.",
+    "lengthTrimesters": 1,
+    "subjectArea": "CTE – Agriculture",
+    "elective": true
+  },
+  {
+    "id": "75698",
+    "name": "Sustainable Agriculture",
+    "prerequisites": [],
+    "description": "Sustainable food systems: organic/conventional; animal welfare; antibiotics/hormones; pesticides; local food/waste; GMOs; population; land use; hydroponics/vertical farming.",
+    "lengthTrimesters": 1,
+    "subjectArea": "CTE – Agriculture",
+    "elective": true
+  },
+  {
+    "id": "75547",
+    "name": "Fish and Wildlife Ecology",
+    "prerequisites": [],
+    "description": "Ecology, wildlife management, forestry and organism/environment relationships.",
+    "lengthTrimesters": 1,
+    "subjectArea": "CTE – Energy and Natural Resources",
+    "elective": true
+  },
+  {
+    "id": "75548",
+    "name": "Fish and Wildlife Zoology",
+    "prerequisites": [],
+    "description": "Zoology, conservation, animal anatomy/structure and life functions.",
+    "lengthTrimesters": 1,
+    "subjectArea": "CTE – Energy and Natural Resources",
+    "elective": true
+  },
+  {
+    "id": "71225 + 71226 + 71227",
+    "name": "Honors Health Science Internship Job",
+    "prerequisites": [],
+    "description": "Career exploration, leadership, effective work skills and community service.",
+    "lengthTrimesters": 3,
+    "subjectArea": "CTE – Healthcare",
+    "honors": true,
+    "elective": true
+  },
+  {
+    "id": "71215 + 71216 + 71217",
+    "name": "Honors Health Science Internship Program Seminar",
+    "prerequisites": [],
+    "description": "Career exploration, leadership, effective work skills and community service.",
+    "lengthTrimesters": 3,
+    "subjectArea": "CTE – Healthcare",
+    "honors": true,
+    "elective": true
+  },
+  {
+    "id": "71927",
+    "name": "Medical Anatomy I",
+    "prerequisites": [],
+    "description": "Anatomy/physiology of integumentary, digestive, urinary, respiratory and musculoskeletal systems.",
+    "lengthTrimesters": 1,
+    "subjectArea": "CTE – Healthcare",
+    "elective": true
+  },
+  {
+    "id": "71928",
+    "name": "Medical Anatomy II",
+    "prerequisites": [],
+    "description": "Anatomy/physiology of reproductive, sensory, cardiovascular, nervous and endocrine systems; current health issues.",
+    "lengthTrimesters": 1,
+    "subjectArea": "CTE – Healthcare",
+    "elective": true
+  },
+  {
+    "id": "71531",
+    "name": "Medical Terminology and Careers",
+    "prerequisites": [],
+    "description": "Medical terminology and career exploration.",
+    "lengthTrimesters": 1,
+    "subjectArea": "CTE – Healthcare",
+    "elective": true
+  },
+  {
+    "id": "78610",
+    "name": "Driver Education",
+    "prerequisites": [],
+    "description": "Minnesota learner's permit requirements; safe/defensive driving; traffic safety laws; safe highway use.",
+    "lengthTrimesters": 1,
+    "subjectArea": "Driver Education",
+    "elective": true
+  },
+  {
+    "id": "78611",
+    "name": "Driver Education",
+    "prerequisites": [],
+    "description": "Same course outcomes: learner's permit requirements, safe/defensive driving, traffic laws and safe highway use.",
+    "lengthTrimesters": 1,
+    "subjectArea": "Driver Education",
+    "elective": true
+  },
+  {
+    "id": "78612",
+    "name": "Driver Education",
+    "prerequisites": [],
+    "description": "Same course outcomes: learner's permit requirements, safe/defensive driving, traffic laws and safe highway use.",
+    "lengthTrimesters": 1,
+    "subjectArea": "Driver Education",
+    "elective": true
+  },
+  {
+    "id": "78613",
+    "name": "Driver Education",
+    "prerequisites": [],
+    "description": "Same course outcomes: learner's permit requirements, safe/defensive driving, traffic laws and safe highway use.",
+    "lengthTrimesters": 1,
+    "subjectArea": "Driver Education",
+    "elective": true
+  },
+  {
+    "id": "73021 + 73022",
+    "name": "English 10",
+    "prerequisites": [
+      "73971 + 73972",
+      "73911 + 73912"
+    ],
+    "description": "Analyze texts from varied viewpoints; author choices; argument; writing, language, listening/speaking and media; create digital work.",
+    "lengthTrimesters": 2,
+    "subjectArea": "English Language Arts",
+    "required": true,
+    "grades": [
+      10
+    ]
+  },
+  {
+    "id": "73911 + 73912",
+    "name": "English 9",
+    "prerequisites": [],
+    "description": "Read/analyze varied texts and themes; cite textual evidence; write in varied forms including argument and personal narrative; language, listening, speaking, media literacy and speeches.",
+    "lengthTrimesters": 2,
+    "subjectArea": "English Language Arts",
+    "required": true,
+    "grades": [
+      9
+    ]
+  },
+  {
+    "id": "73071 + 73072",
+    "name": "Honors English 10",
+    "prerequisites": [],
+    "description": "Analyze challenging texts; literacy analysis; deep revision/publication; language, listening/speaking and media communication.",
+    "lengthTrimesters": 2,
+    "subjectArea": "English Language Arts",
+    "honors": true,
+    "required": true,
+    "grades": [
+      10
+    ]
+  },
+  {
+    "id": "73971 + 73972",
+    "name": "Honors English 9",
+    "prerequisites": [],
+    "description": "Analyze challenging texts; argument, narrative and audience-driven writing; language, media literacy, speeches; examine themes across media and create podcasts/newscasts.",
+    "lengthTrimesters": 2,
+    "subjectArea": "English Language Arts",
+    "honors": true,
+    "required": true,
+    "grades": [
+      9
+    ]
+  },
+  {
+    "id": "73003 + 73004",
+    "name": "English 11 IB SL",
+    "prerequisites": [
+      "73071 + 73072",
+      "73021 + 73022"
+    ],
+    "description": "Develop oral/written expression; study literary and non-literary works; detailed textual analysis.",
+    "lengthTrimesters": 2,
+    "subjectArea": "English Language Arts",
+    "honors": true,
+    "ib": true,
+    "required": true,
+    "grades": [
+      11
+    ]
+  },
+  {
+    "id": "77081 + 77082",
+    "name": "Honors Social Studies 10 / Honors English 10 Block",
+    "prerequisites": [],
+    "description": "Relationship of history, literature and communication skills.",
+    "lengthTrimesters": 3,
+    "subjectArea": "English / Social Studies",
+    "honors": true,
+    "required": true,
+    "grades": [
+      10
+    ]
+  },
+  {
+    "id": "73481 + 73482",
+    "name": "IB English 11 HL",
+    "prerequisites": [
+      "73071 + 73072",
+      "73021 + 73022"
+    ],
+    "description": "Develop oral/written expression; study literary and non-literary works; detailed textual analysis; internal/external assessment; HL exam in grade 12.",
+    "lengthTrimesters": 2,
+    "subjectArea": "English Language Arts",
+    "honors": true,
+    "ib": true,
+    "required": true,
+    "grades": [
+      11
+    ]
+  },
+  {
+    "id": "73300",
+    "name": "Coll Honors Introduction To Literature",
+    "prerequisites": [],
+    "description": "",
+    "lengthTrimesters": 1,
+    "honors": true,
+    "required": true,
+    "subjectArea": "English Language Arts"
+  },
+  {
+    "id": "73488+73489",
+    "name": "English 12 Ib Sl",
+    "prerequisites": [],
+    "description": "",
+    "lengthTrimesters": 2,
+    "ib": true,
+    "subjectArea": "English Language Arts",
+    "grades": [
+      12
+    ]
+  },
+  {
+    "id": "73485+73486",
+    "name": "Ib English 12 Hl",
+    "prerequisites": [],
+    "description": "",
+    "lengthTrimesters": 2,
+    "ib": true,
+    "required": true,
+    "subjectArea": "English Language Arts",
+    "grades": [
+      12
+    ]
+  },
+  {
+    "id": "73487",
+    "name": "Ib English 12 Hl / Sl Enrichment (3Rd Tri)",
+    "prerequisites": [],
+    "description": "",
+    "lengthTrimesters": 1,
+    "ib": true,
+    "subjectArea": "English Language Arts",
+    "grades": [
+      12
+    ]
+  },
+  {
+    "id": "73478+73479",
+    "name": "Ib English 12 Sl",
+    "prerequisites": [],
+    "description": "",
+    "lengthTrimesters": 2,
+    "ib": true,
+    "required": true,
+    "subjectArea": "English Language Arts",
+    "grades": [
+      12
+    ]
+  },
+  {
+    "id": "73460",
+    "name": "Acting I",
+    "prerequisites": [],
+    "description": "",
+    "lengthTrimesters": 1,
+    "subjectArea": "English Language Arts"
+  },
+  {
+    "id": "73510",
+    "name": "Acting Ii",
+    "prerequisites": [],
+    "description": "",
+    "lengthTrimesters": 1,
+    "subjectArea": "English Language Arts"
+  },
+  {
+    "id": "73520",
+    "name": "Acting Iii",
+    "prerequisites": [],
+    "description": "",
+    "lengthTrimesters": 1,
+    "subjectArea": "English Language Arts"
+  },
+  {
+    "id": "73290",
+    "name": "Coll Honors University Writing",
+    "prerequisites": [],
+    "description": "",
+    "lengthTrimesters": 1,
+    "honors": true,
+    "subjectArea": "English Language Arts"
+  },
+  {
+    "id": "73323",
+    "name": "Creative Writing I",
+    "prerequisites": [],
+    "description": "",
+    "lengthTrimesters": 1,
+    "subjectArea": "English Language Arts"
+  },
+  {
+    "id": "73324",
+    "name": "Creative Writing Ii",
+    "prerequisites": [],
+    "description": "",
+    "lengthTrimesters": 1,
+    "subjectArea": "English Language Arts"
+  },
+  {
+    "id": "73330",
+    "name": "Introduction To Journalism",
+    "prerequisites": [],
+    "description": "",
+    "lengthTrimesters": 1,
+    "subjectArea": "English Language Arts"
+  },
+  {
+    "id": "73410",
+    "name": "Yearbook I",
+    "prerequisites": [],
+    "description": "",
+    "lengthTrimesters": 1,
+    "subjectArea": "English Language Arts"
+  },
+  {
+    "id": "73419",
+    "name": "Yearbook Ii",
+    "prerequisites": [],
+    "description": "",
+    "lengthTrimesters": 1,
+    "subjectArea": "English Language Arts"
+  },
+  {
+    "id": "73435",
+    "name": "Coll Honors Public Speaking",
+    "prerequisites": [],
+    "description": "",
+    "lengthTrimesters": 1,
+    "honors": true,
+    "subjectArea": "English Language Arts"
+  },
+  {
+    "id": "78360",
+    "name": "Consumer Strategies",
+    "prerequisites": [],
+    "description": "",
+    "lengthTrimesters": 1,
+    "subjectArea": "Family and Consumer Sciences"
+  },
+  {
+    "id": "73440",
+    "name": "Debate I",
+    "prerequisites": [],
+    "description": "",
+    "lengthTrimesters": 1,
+    "subjectArea": "English Language Arts"
+  },
+  {
+    "id": "73480",
+    "name": "Honors Debate Ii",
+    "prerequisites": [],
+    "description": "",
+    "lengthTrimesters": 1,
+    "honors": true,
+    "subjectArea": "English Language Arts"
+  },
+  {
+    "id": "78410",
+    "name": "Interpersonal Relationships",
+    "prerequisites": [],
+    "description": "",
+    "lengthTrimesters": 1,
+    "subjectArea": "Family and Consumer Sciences"
+  },
+  {
+    "id": "73430",
+    "name": "Public Speaking",
+    "prerequisites": [],
+    "description": "",
+    "lengthTrimesters": 1,
+    "subjectArea": "English Language Arts"
+  },
+  {
+    "id": "73336",
+    "name": "Television Journalism",
+    "prerequisites": [],
+    "description": "",
+    "lengthTrimesters": 1,
+    "subjectArea": "English Language Arts"
+  },
+  {
+    "id": "73421",
+    "name": "Yearbook Iii",
+    "prerequisites": [],
+    "description": "",
+    "lengthTrimesters": 1,
+    "subjectArea": "English Language Arts"
+  },
+  {
+    "id": "78330",
+    "name": "Child And Human Development",
+    "prerequisites": [],
+    "description": "",
+    "lengthTrimesters": 1,
+    "subjectArea": "Family and Consumer Sciences"
+  },
+  {
+    "id": "78407+78405",
+    "name": "College Foundations In Education",
+    "prerequisites": [],
+    "description": "",
+    "lengthTrimesters": 2,
+    "subjectArea": "Family and Consumer Sciences"
+  },
+  {
+    "id": "78441",
+    "name": "Culinary Arts I",
+    "prerequisites": [],
+    "description": "",
+    "lengthTrimesters": 1,
+    "subjectArea": "Family and Consumer Sciences"
+  },
+  {
+    "id": "78454",
+    "name": "Culinary Arts Ii",
+    "prerequisites": [],
+    "description": "",
+    "lengthTrimesters": 1,
+    "subjectArea": "Family and Consumer Sciences"
+  },
+  {
+    "id": "78341",
+    "name": "Early Childhood Careers I",
+    "prerequisites": [],
+    "description": "",
+    "lengthTrimesters": 1,
+    "subjectArea": "Family and Consumer Sciences"
+  },
+  {
+    "id": "78343",
+    "name": "Early Childhood Careers Ii",
+    "prerequisites": [],
+    "description": "",
+    "lengthTrimesters": 1,
+    "subjectArea": "Family and Consumer Sciences"
+  },
+  {
+    "id": "78323",
+    "name": "Fashion, Apparel, And Design",
+    "prerequisites": [],
+    "description": "",
+    "lengthTrimesters": 1,
+    "subjectArea": "Family and Consumer Sciences"
+  },
+  {
+    "id": "78430",
+    "name": "Interior Design And Housing",
+    "prerequisites": [],
+    "description": "",
+    "lengthTrimesters": 1,
+    "subjectArea": "Family and Consumer Sciences"
+  },
+  {
+    "id": "78404",
+    "name": "Culinary Arts Iii",
+    "prerequisites": [],
+    "description": "",
+    "lengthTrimesters": 1,
+    "subjectArea": "Family and Consumer Sciences"
+  },
+  {
+    "id": "78451",
+    "name": "Food Science",
+    "prerequisites": [],
+    "description": "",
+    "lengthTrimesters": 1,
+    "subjectArea": "Family and Consumer Sciences"
+  },
+  {
+    "id": "71520",
+    "name": "Health",
+    "prerequisites": [],
+    "description": "",
+    "lengthTrimesters": 1,
+    "subjectArea": "Health"
+  },
+  {
+    "id": "78240+78241+78242",
+    "name": "Honors Family And Consumer Sciences Internship Job",
+    "prerequisites": [],
+    "description": "",
+    "lengthTrimesters": 3,
+    "honors": true,
+    "subjectArea": "Family and Consumer Sciences"
+  },
+  {
+    "id": "78237+78238+78239",
+    "name": "Honors Family And Consumer Sciences Internship Program Seminar",
+    "prerequisites": [],
+    "description": "",
+    "lengthTrimesters": 3,
+    "honors": true,
+    "subjectArea": "Family and Consumer Sciences"
+  },
+  {
+    "id": "78442",
+    "name": "Nutrition",
+    "prerequisites": [],
+    "description": "",
+    "lengthTrimesters": 1,
+    "subjectArea": "Family and Consumer Sciences"
+  },
+  {
+    "id": "71524",
+    "name": "Healthy Life Skills",
+    "prerequisites": [],
+    "description": "",
+    "lengthTrimesters": 1,
+    "subjectArea": "Health"
+  },
+  {
+    "id": "71523",
+    "name": "Healthy Living",
+    "prerequisites": [],
+    "description": "",
+    "lengthTrimesters": 1,
+    "subjectArea": "Health"
+  },
+  {
+    "id": "73391",
+    "name": "IB Theory of Knowledge I",
+    "prerequisites": [],
+    "description": "Explore the nature of knowledge, ways of knowing, and how knowledge is developed and evaluated across subject areas. CPHS only.",
+    "lengthTrimesters": 1,
+    "subjectArea": "IB (Champlin Park HS)",
+    "honors": true,
+    "ib": true,
+    "elective": true,
+    "grades": [
+      11,
+      12
+    ]
+  },
+  {
+    "id": "73392",
+    "name": "IB Theory of Knowledge II",
+    "prerequisites": [
+      "73391"
+    ],
+    "description": "Continue examining the nature of knowledge and complete the IB Theory of Knowledge course. CPHS only.",
+    "lengthTrimesters": 1,
+    "subjectArea": "IB (Champlin Park HS)",
+    "honors": true,
+    "ib": true,
+    "elective": true,
+    "grades": [
+      12
+    ]
+  },
+  {
+    "id": "78009",
+    "name": "IB Personal and Professional Skills 11",
+    "prerequisites": [],
+    "description": "CPHS IB Career-related Programme course focused on personal and professional skills. Intended for grade 11.",
+    "lengthTrimesters": 1,
+    "subjectArea": "IB (Champlin Park HS)",
+    "honors": true,
+    "ib": true,
+    "elective": true,
+    "grades": [
+      11
+    ]
+  },
+  {
+    "id": "78026",
+    "name": "IB Personal and Professional Skills 12",
+    "prerequisites": [
+      "78009"
+    ],
+    "description": "CPHS IB Career-related Programme course continuing personal and professional skills. Intended for grade 12.",
+    "lengthTrimesters": 1,
+    "subjectArea": "IB (Champlin Park HS)",
+    "honors": true,
+    "ib": true,
+    "elective": true,
+    "grades": [
+      12
+    ]
+  },
+  {
+    "id": "74011+74012+74013",
+    "name": "Hs Geometry W / College Foundations",
+    "prerequisites": [],
+    "description": "",
+    "lengthTrimesters": 3,
+    "required": true,
+    "subjectArea": "Math"
+  },
+  {
+    "id": "74001+74002",
+    "name": "Hs Intermediate Algebra",
+    "prerequisites": [],
+    "description": "",
+    "lengthTrimesters": 2,
+    "required": true,
+    "subjectArea": "Math"
+  },
+  {
+    "id": "74041+74042",
+    "name": "Honors Hs Algebra Ii",
+    "prerequisites": [],
+    "description": "",
+    "lengthTrimesters": 2,
+    "honors": true,
+    "required": true,
+    "subjectArea": "Math"
+  },
+  {
+    "id": "74021+74022+74023",
+    "name": "Honors Hs Geometry W / College Foundations",
+    "prerequisites": [],
+    "description": "",
+    "lengthTrimesters": 3,
+    "honors": true,
+    "required": true,
+    "subjectArea": "Math"
+  },
+  {
+    "id": "74031+74032",
+    "name": "Hs Algebra Ii",
+    "prerequisites": [],
+    "description": "",
+    "lengthTrimesters": 2,
+    "required": true,
+    "subjectArea": "Math"
+  },
+  {
+    "id": "74234+74235",
+    "name": "Ib Math Analysis And Approaches Sl 11",
+    "prerequisites": [],
+    "description": "",
+    "lengthTrimesters": 2,
+    "ib": true,
+    "required": true,
+    "subjectArea": "Math"
+  },
+  {
+    "id": "74208+74209",
+    "name": "Ib Math Applications And Interpretations Sl A & B",
+    "prerequisites": [],
+    "description": "",
+    "lengthTrimesters": 2,
+    "ib": true,
+    "required": true,
+    "subjectArea": "Math",
+    "grades": [
+      10,
+      11,
+      12
+    ]
+  },
+  {
+    "id": "74481 + 74482",
+    "name": "AP Calculus AB",
+    "prerequisites": [
+      "74601 + 74602"
+    ],
+    "description": "Functions, limits, derivatives and integrals; AP exam preparation.",
+    "lengthTrimesters": 2,
+    "subjectArea": "Math",
+    "honors": true
+  },
+  {
+    "id": "74457 + 74458 + 74459",
+    "name": "AP Calculus AB/BC/IB Math HL 11",
+    "prerequisites": [
+      "74601 + 74602"
+    ],
+    "description": "Functions, limits, derivatives, integrals, improper integrals, partial fractions, infinite series, parametric/vector/polar functions.",
+    "lengthTrimesters": 3,
+    "subjectArea": "Math",
+    "honors": true,
+    "ib": true,
+    "grades": [
+      11
+    ]
+  },
+  {
+    "id": "74485 + 74486",
+    "name": "AP Calculus BC",
+    "prerequisites": [
+      "74481 + 74482"
+    ],
+    "description": "Improper integrals; partial fractions/infinite series; parametric, vector and polar functions; AP exam preparation.",
+    "lengthTrimesters": 2,
+    "subjectArea": "Math",
+    "honors": true
+  },
+  {
+    "id": "74555 + 74556",
+    "name": "AP Statistics",
+    "prerequisites": [
+      "74041+74042",
+      "74031+74032"
+    ],
+    "description": "Collect, analyze and draw conclusions from data; major statistical concepts/tools.",
+    "lengthTrimesters": 2,
+    "subjectArea": "Math",
+    "honors": true
+  },
+  {
+    "id": "74420",
+    "name": "Calculus AB Seminar",
+    "prerequisites": [
+      "74481 + 74482"
+    ],
+    "description": "Review and deeper study of Calculus AB concepts.",
+    "lengthTrimesters": 1,
+    "subjectArea": "Math"
+  },
+  {
+    "id": "74601 + 74602",
+    "name": "Honors Precalculus",
+    "prerequisites": [
+      "74041+74042",
+      "74031+74032"
+    ],
+    "description": "Extend algebraic/geometric concepts of relations, functions and graphing into trigonometric functions; applications of trigonometry.",
+    "lengthTrimesters": 2,
+    "subjectArea": "Math",
+    "honors": true
+  },
+  {
+    "id": "74227 + 74228",
+    "name": "IB Math Analysis and Approaches HL 12",
+    "prerequisites": [
+      "74487 + 74488 + 74489",
+      "74481 + 74482"
+    ],
+    "description": "Algebra, functions, equations, circular functions, trigonometry, probability, statistics, calculus, limits, derivatives and integrals; HL exam.",
+    "lengthTrimesters": 2,
+    "subjectArea": "Math",
+    "honors": true,
+    "ib": true,
+    "grades": [
+      12
+    ]
+  },
+  {
+    "id": "74236 + 74237",
+    "name": "IB Math Analysis and Approaches SL 12",
+    "prerequisites": [
+      "74234+74235",
+      "74601 + 74602"
+    ],
+    "description": "Calculus; internal exploration; external assessment preparation; SL exam in grade 12.",
+    "lengthTrimesters": 2,
+    "subjectArea": "Math",
+    "honors": true,
+    "ib": true,
+    "grades": [
+      12
+    ]
+  },
+  {
+    "id": "74238 + 74239",
+    "name": "IB Math Applications and Interpretations SL C & D",
+    "prerequisites": [
+      "74208+74209"
+    ],
+    "description": "Geometry, trigonometry, calculus and exploration; SL exam.",
+    "lengthTrimesters": 2,
+    "subjectArea": "Math",
+    "honors": true,
+    "ib": true,
+    "grades": [
+      11,
+      12
+    ]
+  },
+  {
+    "id": "72331 + 72332",
+    "name": "American Sign Language I",
+    "prerequisites": [],
+    "description": "Develop basic ASL vocabulary and grammar, communicate in everyday situations, and learn about Deaf culture.",
+    "lengthTrimesters": 2,
+    "subjectArea": "World Languages",
+    "elective": true,
+    "grades": [
+      9,
+      10,
+      11,
+      12
+    ]
+  },
+  {
+    "id": "72341 + 72342",
+    "name": "American Sign Language II",
+    "prerequisites": [
+      "72331 + 72332"
+    ],
+    "description": "Build ASL vocabulary, conversational competence, grammatical knowledge, and understanding of Deaf culture.",
+    "lengthTrimesters": 2,
+    "subjectArea": "World Languages",
+    "elective": true,
+    "grades": [
+      9,
+      10,
+      11,
+      12
+    ]
+  },
+  {
+    "id": "72351 + 72352",
+    "name": "Honors American Sign Language III",
+    "prerequisites": [
+      "72341 + 72342"
+    ],
+    "description": "Continue ASL communication and develop understanding of Deaf culture, literature, history, and sociolinguistics.",
+    "lengthTrimesters": 2,
+    "subjectArea": "World Languages",
+    "honors": true,
+    "elective": true,
+    "grades": [
+      10,
+      11,
+      12
+    ]
+  },
+  {
+    "id": "72311 + 72312",
+    "name": "French I",
+    "prerequisites": [],
+    "description": "Communicate about everyday topics and develop beginning French listening, reading, speaking, writing, and cultural skills.",
+    "lengthTrimesters": 2,
+    "subjectArea": "World Languages",
+    "elective": true,
+    "grades": [
+      9,
+      10,
+      11,
+      12
+    ]
+  },
+  {
+    "id": "72321 + 72322",
+    "name": "French II",
+    "prerequisites": [
+      "72311 + 72312"
+    ],
+    "description": "Develop French communication and comprehension skills and continue learning about French-speaking cultures.",
+    "lengthTrimesters": 2,
+    "subjectArea": "World Languages",
+    "elective": true,
+    "grades": [
+      9,
+      10,
+      11,
+      12
+    ]
+  },
+  {
+    "id": "72371 + 72372",
+    "name": "Honors French III",
+    "prerequisites": [
+      "72321 + 72322"
+    ],
+    "description": "Develop French communication across time frames and contexts, with increased language use and cultural competence.",
+    "lengthTrimesters": 2,
+    "subjectArea": "World Languages",
+    "honors": true,
+    "elective": true,
+    "grades": [
+      10,
+      11,
+      12
+    ]
+  },
+  {
+    "id": "72381 + 72382",
+    "name": "Honors French IV",
+    "prerequisites": [
+      "72371 + 72372"
+    ],
+    "description": "Continue advanced French language study and cultural learning.",
+    "lengthTrimesters": 2,
+    "subjectArea": "World Languages",
+    "honors": true,
+    "elective": true,
+    "grades": [
+      11,
+      12
+    ]
+  },
+  {
+    "id": "72411 + 72412",
+    "name": "German I",
+    "prerequisites": [],
+    "description": "Develop beginning German communication skills and cultural awareness.",
+    "lengthTrimesters": 2,
+    "subjectArea": "World Languages",
+    "elective": true,
+    "grades": [
+      9,
+      10,
+      11,
+      12
+    ]
+  },
+  {
+    "id": "72421 + 72422",
+    "name": "German II",
+    "prerequisites": [
+      "72411 + 72412"
+    ],
+    "description": "Build German communication and comprehension skills and continue learning about German-speaking cultures.",
+    "lengthTrimesters": 2,
+    "subjectArea": "World Languages",
+    "elective": true,
+    "grades": [
+      9,
+      10,
+      11,
+      12
+    ]
+  },
+  {
+    "id": "72471 + 72472",
+    "name": "Honors German III",
+    "prerequisites": [
+      "72421 + 72422"
+    ],
+    "description": "Develop German communication skills and cultural competence through advanced language study.",
+    "lengthTrimesters": 2,
+    "subjectArea": "World Languages",
+    "honors": true,
+    "elective": true,
+    "grades": [
+      10,
+      11,
+      12
+    ]
+  },
+  {
+    "id": "72481 + 72482",
+    "name": "Honors German IV",
+    "prerequisites": [
+      "72471 + 72472"
+    ],
+    "description": "Continue advanced German language study and cultural learning.",
+    "lengthTrimesters": 2,
+    "subjectArea": "World Languages",
+    "honors": true,
+    "elective": true,
+    "grades": [
+      11,
+      12
+    ]
+  },
+  {
+    "id": "72511 + 72512",
+    "name": "Spanish I",
+    "prerequisites": [],
+    "description": "Communicate about everyday topics and develop beginning Spanish listening, reading, speaking, writing, and cultural skills.",
+    "lengthTrimesters": 2,
+    "subjectArea": "World Languages",
+    "elective": true,
+    "grades": [
+      9,
+      10,
+      11,
+      12
+    ]
+  },
+  {
+    "id": "72521 + 72522",
+    "name": "Spanish II",
+    "prerequisites": [
+      "72511 + 72512"
+    ],
+    "description": "Build Spanish communication and comprehension skills and continue learning about Spanish-speaking cultures.",
+    "lengthTrimesters": 2,
+    "subjectArea": "World Languages",
+    "elective": true,
+    "grades": [
+      9,
+      10,
+      11,
+      12
+    ]
+  },
+  {
+    "id": "72571 + 72572",
+    "name": "Honors Spanish III",
+    "prerequisites": [
+      "72521 + 72522"
+    ],
+    "description": "Develop Spanish communication across time frames and contexts, with increased language use and cultural competence.",
+    "lengthTrimesters": 2,
+    "subjectArea": "World Languages",
+    "honors": true,
+    "elective": true,
+    "grades": [
+      10,
+      11,
+      12
+    ]
+  },
+  {
+    "id": "72501",
+    "name": "Honors Hispanic Studies I",
+    "prerequisites": [
+      "72571 + 72572"
+    ],
+    "description": "Immersive Spanish language study focused on the Spanish-speaking world; nonsequential with Honors Hispanic Studies II.",
+    "lengthTrimesters": 1,
+    "subjectArea": "World Languages",
+    "honors": true,
+    "elective": true,
+    "grades": [
+      11,
+      12
+    ]
+  },
+  {
+    "id": "72502",
+    "name": "Honors Hispanic Studies II",
+    "prerequisites": [
+      "72571 + 72572"
+    ],
+    "description": "Immersive Spanish language study focused on the Spanish-speaking world; nonsequential with Honors Hispanic Studies I.",
+    "lengthTrimesters": 1,
+    "subjectArea": "World Languages",
+    "honors": true,
+    "elective": true,
+    "grades": [
+      11,
+      12
+    ]
+  },
+  {
+    "id": "72581 + 72582",
+    "name": "Honors Spanish IV",
+    "prerequisites": [
+      "72571 + 72572"
+    ],
+    "description": "Continue advanced Spanish language study and cultural learning.",
+    "lengthTrimesters": 2,
+    "subjectArea": "World Languages",
+    "honors": true,
+    "elective": true,
+    "grades": [
+      11,
+      12
+    ]
+  },
+  {
+    "id": "72200 + 72201",
+    "name": "Ojibwe I",
+    "prerequisites": [],
+    "description": "Develop introductory Ojibwe language and cultural knowledge.",
+    "lengthTrimesters": 2,
+    "subjectArea": "World Languages",
+    "elective": true,
+    "grades": [
+      9,
+      10,
+      11,
+      12
+    ]
+  },
+  {
+    "id": "72202 + 72203",
+    "name": "Ojibwe II",
+    "prerequisites": [
+      "72200 + 72201"
+    ],
+    "description": "Continue developing Ojibwe language skills and cultural knowledge.",
+    "lengthTrimesters": 2,
+    "subjectArea": "World Languages",
+    "elective": true,
+    "grades": [
+      10,
+      11,
+      12
+    ]
+  },
+  {
+    "id": "72383 + 72384",
+    "name": "IB French SL IV",
+    "prerequisites": [
+      "72371 + 72372"
+    ],
+    "description": "CPHS International Baccalaureate Standard Level French course for students continuing from Honors French III.",
+    "lengthTrimesters": 2,
+    "subjectArea": "World Languages",
+    "honors": true,
+    "ib": true,
+    "elective": true,
+    "grades": [
+      11,
+      12
+    ]
+  },
+  {
+    "id": "72483 + 72484",
+    "name": "IB German SL IV",
+    "prerequisites": [
+      "72471 + 72472"
+    ],
+    "description": "CPHS International Baccalaureate Standard Level German course for students continuing from Honors German III.",
+    "lengthTrimesters": 2,
+    "subjectArea": "World Languages",
+    "honors": true,
+    "ib": true,
+    "elective": true,
+    "grades": [
+      11,
+      12
+    ]
+  },
+  {
+    "id": "72583 + 72584",
+    "name": "IB Spanish SL IV",
+    "prerequisites": [
+      "72571 + 72572"
+    ],
+    "description": "CPHS International Baccalaureate Standard Level Spanish course for students continuing from Honors Spanish III.",
+    "lengthTrimesters": 2,
+    "subjectArea": "World Languages",
+    "honors": true,
+    "ib": true,
+    "elective": true,
+    "grades": [
+      11,
+      12
+    ]
+  },
+  {
+    "id": "72385 + 72386",
+    "name": "IB French V SL or HL",
+    "prerequisites": [
+      "72383 + 72384"
+    ],
+    "description": "CPHS International Baccalaureate continuation of French SL IV; Higher Level is available with permission.",
+    "lengthTrimesters": 2,
+    "subjectArea": "World Languages",
+    "honors": true,
+    "ib": true,
+    "elective": true,
+    "grades": [
+      12
+    ]
+  },
+  {
+    "id": "72485 + 72486",
+    "name": "IB German V SL or HL",
+    "prerequisites": [
+      "72483 + 72484"
+    ],
+    "description": "CPHS International Baccalaureate continuation of German SL IV; Higher Level is available with permission.",
+    "lengthTrimesters": 2,
+    "subjectArea": "World Languages",
+    "honors": true,
+    "ib": true,
+    "elective": true,
+    "grades": [
+      12
+    ]
+  },
+  {
+    "id": "72585 + 72586",
+    "name": "IB Spanish V SL or HL",
+    "prerequisites": [
+      "72583 + 72584"
+    ],
+    "description": "CPHS International Baccalaureate continuation of Spanish SL IV; Higher Level is available with permission.",
+    "lengthTrimesters": 2,
+    "subjectArea": "World Languages",
+    "honors": true,
+    "ib": true,
+    "elective": true,
+    "grades": [
+      12
+    ]
+  },
+  {
+    "id": "ib-french-ab-initio-i",
+    "name": "IB French Ab Initio I",
+    "prerequisites": [],
+    "description": "CPHS two-year IB French language acquisition course for full Diploma candidates with no previous French instruction. Level I is intended for grade 11.",
+    "lengthTrimesters": 2,
+    "subjectArea": "World Languages",
+    "honors": true,
+    "ib": true,
+    "elective": true,
+    "grades": [
+      11
+    ]
+  },
+  {
+    "id": "ib-french-ab-initio-ii",
+    "name": "IB French Ab Initio II",
+    "prerequisites": [
+      "ib-french-ab-initio-i"
+    ],
+    "description": "Second year of the CPHS IB French language acquisition course for full Diploma candidates with no previous French instruction. Intended for grade 12.",
+    "lengthTrimesters": 2,
+    "subjectArea": "World Languages",
+    "honors": true,
+    "ib": true,
+    "elective": true,
+    "grades": [
+      12
+    ]
+  },
+  {
+    "id": "ib-german-ab-initio-i",
+    "name": "IB German Ab Initio I",
+    "prerequisites": [],
+    "description": "CPHS two-year IB German language acquisition course for full Diploma candidates with no previous German instruction. Level I is intended for grade 11.",
+    "lengthTrimesters": 2,
+    "subjectArea": "World Languages",
+    "honors": true,
+    "ib": true,
+    "elective": true,
+    "grades": [
+      11
+    ]
+  },
+  {
+    "id": "ib-german-ab-initio-ii",
+    "name": "IB German Ab Initio II",
+    "prerequisites": [
+      "ib-german-ab-initio-i"
+    ],
+    "description": "Second year of the CPHS IB German language acquisition course for full Diploma candidates with no previous German instruction. Intended for grade 12.",
+    "lengthTrimesters": 2,
+    "subjectArea": "World Languages",
+    "honors": true,
+    "ib": true,
+    "elective": true,
+    "grades": [
+      12
+    ]
+  },
+  {
+    "id": "ib-spanish-ab-initio-i",
+    "name": "IB Spanish Ab Initio I",
+    "prerequisites": [],
+    "description": "CPHS two-year IB Spanish language acquisition course for full Diploma candidates with no previous Spanish instruction. Level I is intended for grade 11.",
+    "lengthTrimesters": 2,
+    "subjectArea": "World Languages",
+    "honors": true,
+    "ib": true,
+    "elective": true,
+    "grades": [
+      11
+    ]
+  },
+  {
+    "id": "ib-spanish-ab-initio-ii",
+    "name": "IB Spanish Ab Initio II",
+    "prerequisites": [
+      "ib-spanish-ab-initio-i"
+    ],
+    "description": "Second year of the CPHS IB Spanish language acquisition course for full Diploma candidates with no previous Spanish instruction. Intended for grade 12.",
+    "lengthTrimesters": 2,
+    "subjectArea": "World Languages",
+    "honors": true,
+    "ib": true,
+    "elective": true,
+    "grades": [
+      12
+    ]
+  },
+  {
+    "id": "71611 + 71612 + 71613",
+    "name": "Band Level I",
+    "prerequisites": [],
+    "description": "Elements of music, reading music and performance.",
+    "lengthTrimesters": 3,
+    "subjectArea": "Music"
+  },
+  {
+    "id": "71641 + 71642 + 71643",
+    "name": "Band Level II",
+    "prerequisites": [],
+    "description": "Elements of music, reading music and performance.",
+    "lengthTrimesters": 3,
+    "subjectArea": "Music"
+  },
+  {
+    "id": "71649",
+    "name": "Beginning Band",
+    "prerequisites": [],
+    "description": "Basic music elements, music reading and beginning group performance.",
+    "lengthTrimesters": 1,
+    "subjectArea": "Music"
+  },
+  {
+    "id": "71590",
+    "name": "Beginning Choir",
+    "prerequisites": [],
+    "description": "Explore world cultures through music; teamwork, communication, singing voice and performance.",
+    "lengthTrimesters": 1,
+    "subjectArea": "Music"
+  },
+  {
+    "id": "71551 + 71552 + 71553",
+    "name": "Choir Level I",
+    "prerequisites": [],
+    "description": "World music; teamwork, communication, singing voice and performance.",
+    "lengthTrimesters": 3,
+    "subjectArea": "Music"
+  },
+  {
+    "id": "71561 + 71562 + 71563",
+    "name": "Choir Level II",
+    "prerequisites": [
+      "71551 + 71552 + 71553"
+    ],
+    "description": "Advanced world music; teamwork, communication, leadership, singing voice and performance.",
+    "lengthTrimesters": 3,
+    "subjectArea": "Music"
+  },
+  {
+    "id": "71671 + 71672 + 71673",
+    "name": "Honors Band Level III",
+    "prerequisites": [],
+    "description": "Advanced development of music elements, reading and performance.",
+    "lengthTrimesters": 3,
+    "subjectArea": "Music",
+    "honors": true,
+    "grades": [
+      10,
+      11,
+      12
+    ]
+  },
+  {
+    "id": "71699",
+    "name": "World Drumming",
+    "prerequisites": [],
+    "description": "Performance and musical cultures/traditions of Africa and Caribbean; teamwork, leadership, listening, communication and improvisation.",
+    "lengthTrimesters": 1,
+    "subjectArea": "Music"
+  },
+  {
+    "id": "71650",
+    "name": "Beginning Orchestra",
+    "prerequisites": [],
+    "description": "Music elements, reading music and performance.",
+    "lengthTrimesters": 1,
+    "subjectArea": "Music"
+  },
+  {
+    "id": "71571 + 71572 + 71573",
+    "name": "Honors Choir Level III",
+    "prerequisites": [
+      "71561 + 71562 + 71563"
+    ],
+    "description": "Advanced world music, teamwork, communication, leadership, singing voice and performance.",
+    "lengthTrimesters": 3,
+    "subjectArea": "Music",
+    "honors": true,
+    "grades": [
+      10,
+      11,
+      12
+    ]
+  },
+  {
+    "id": "71638 + 71639 + 71640",
+    "name": "Honors Choir Level IV",
+    "prerequisites": [],
+    "description": "Advanced world music, teamwork, communication, leadership, singing voice and performance.",
+    "lengthTrimesters": 3,
+    "subjectArea": "Music",
+    "honors": true,
+    "grades": [
+      11,
+      12
+    ]
+  },
+  {
+    "id": "71661 + 71662 + 71663",
+    "name": "Honors Orchestra Level III",
+    "prerequisites": [],
+    "description": "Advanced music elements, reading and performance.",
+    "lengthTrimesters": 3,
+    "subjectArea": "Music",
+    "honors": true,
+    "grades": [
+      10,
+      11,
+      12
+    ]
+  },
+  {
+    "id": "71609",
+    "name": "Music Exploration",
+    "prerequisites": [],
+    "description": "Introduction to composition, theory, history, analysis, performance practices, technology and music of varied cultures.",
+    "lengthTrimesters": 1,
+    "subjectArea": "Music"
+  },
+  {
+    "id": "71631 + 71632 + 71633",
+    "name": "Orchestra Level I",
+    "prerequisites": [],
+    "description": "Music elements, reading music and performance.",
+    "lengthTrimesters": 3,
+    "subjectArea": "Music"
+  },
+  {
+    "id": "71651 + 71652 + 71653",
+    "name": "Orchestra Level II",
+    "prerequisites": [],
+    "description": "Music elements, reading music and performance.",
+    "lengthTrimesters": 3,
+    "subjectArea": "Music"
+  },
+  {
+    "id": "71630",
+    "name": "Voice Lab I",
+    "prerequisites": [],
+    "description": "Develop own voice and individual vocal skills; final project; explore music across cultures/genres; teamwork and leadership.",
+    "lengthTrimesters": 1,
+    "subjectArea": "Music"
+  },
+  {
+    "id": "71659",
+    "name": "Voice Lab II",
+    "prerequisites": [
+      "71630"
+    ],
+    "description": "Develop own voice and individual vocal skills; final project; explore music across cultures/genres; teamwork and leadership.",
+    "lengthTrimesters": 1,
+    "subjectArea": "Music"
+  },
+  {
+    "id": "71811",
+    "name": "Accelerated Basketball I",
+    "prerequisites": [],
+    "description": "",
+    "lengthTrimesters": 1,
+    "subjectArea": "Physical Education"
+  },
+  {
+    "id": "71812",
+    "name": "Accelerated Basketball Ii",
+    "prerequisites": [],
+    "description": "",
+    "lengthTrimesters": 1,
+    "subjectArea": "Physical Education"
+  },
+  {
+    "id": "71595 + 71596",
+    "name": "IB Music Theory HL 11",
+    "prerequisites": [],
+    "description": "Western music history; non-Western cultures; rudiments/notation; analysis; internal/external assessments; HL exam in grade 12.",
+    "lengthTrimesters": 2,
+    "subjectArea": "Music",
+    "honors": true,
+    "ib": true
+  },
+  {
+    "id": "71601 + 71602",
+    "name": "IB Music Theory HL 12",
+    "prerequisites": [],
+    "description": "Western music history; non-Western cultures; rudiments/notation; analysis; internal/external assessments; HL exam.",
+    "lengthTrimesters": 2,
+    "subjectArea": "Music",
+    "honors": true,
+    "ib": true
+  },
+  {
+    "id": "71591 + 71592",
+    "name": "IB Music Theory SL 11",
+    "prerequisites": [],
+    "description": "Western music history; non-Western cultures; rudiments/notation; analysis; internal/external assessments; SL exam in grade 12.",
+    "lengthTrimesters": 2,
+    "subjectArea": "Music",
+    "honors": true,
+    "ib": true
+  },
+  {
+    "id": "71605 + 71606",
+    "name": "IB Music Theory SL 12",
+    "prerequisites": [],
+    "description": "Western music history; non-Western cultures; rudiments/notation; analysis; internal/external assessments; SL exam.",
+    "lengthTrimesters": 2,
+    "subjectArea": "Music",
+    "honors": true,
+    "ib": true
+  },
+  {
+    "id": "71910",
+    "name": "Physical Education I",
+    "prerequisites": [],
+    "description": "Fundamentals of individual physical fitness; varied physical activities.",
+    "lengthTrimesters": 1,
+    "subjectArea": "Physical Education",
+    "required": true
+  },
+  {
+    "id": "71700",
+    "name": "Physical Education II",
+    "prerequisites": [
+      "71910"
+    ],
+    "description": "Develop and implement personal fitness plan; varied physical activities.",
+    "lengthTrimesters": 1,
+    "subjectArea": "Physical Education",
+    "required": true
+  },
+  {
+    "id": "71813",
+    "name": "Accelerated Basketball Iii",
+    "prerequisites": [],
+    "description": "",
+    "lengthTrimesters": 1,
+    "subjectArea": "Physical Education"
+  },
+  {
+    "id": "71830",
+    "name": "Accelerated Volleyball I",
+    "prerequisites": [],
+    "description": "",
+    "lengthTrimesters": 1,
+    "subjectArea": "Physical Education"
+  },
+  {
+    "id": "71850",
+    "name": "Accelerated Volleyball Ii",
+    "prerequisites": [],
+    "description": "",
+    "lengthTrimesters": 1,
+    "subjectArea": "Physical Education"
+  },
+  {
+    "id": "71860",
+    "name": "Accelerated Volleyball Iii",
+    "prerequisites": [],
+    "description": "",
+    "lengthTrimesters": 1,
+    "subjectArea": "Physical Education"
+  },
+  {
+    "id": "71920",
+    "name": "Physical Education Elective 9",
+    "prerequisites": [],
+    "description": "",
+    "lengthTrimesters": 1,
+    "subjectArea": "Physical Education"
+  },
+  {
+    "id": "71710",
+    "name": "Strength Training And Conditioning I",
+    "prerequisites": [],
+    "description": "",
+    "lengthTrimesters": 1,
+    "subjectArea": "Physical Education"
+  },
+  {
+    "id": "71720",
+    "name": "Strength Training And Conditioning Ii",
+    "prerequisites": [],
+    "description": "",
+    "lengthTrimesters": 1,
+    "subjectArea": "Physical Education"
+  },
+  {
+    "id": "71730",
+    "name": "Strength Training And Conditioning Iii",
+    "prerequisites": [],
+    "description": "",
+    "lengthTrimesters": 1,
+    "subjectArea": "Physical Education"
+  },
+  {
+    "id": "73861",
+    "name": "Coll Honors Reading And Study Strategies",
+    "prerequisites": [],
+    "description": "",
+    "lengthTrimesters": 1,
+    "honors": true,
+    "subjectArea": "Reading"
+  },
+  {
+    "id": "73811",
+    "name": "Reading For High School Success",
+    "prerequisites": [],
+    "description": "",
+    "lengthTrimesters": 1,
+    "subjectArea": "Reading"
+  },
+  {
+    "id": "73821",
+    "name": "Reading For Today'S World",
+    "prerequisites": [],
+    "description": "",
+    "lengthTrimesters": 1,
+    "subjectArea": "Reading"
+  },
+  {
+    "id": "71735",
+    "name": "Strength Training And Conditioning Iv",
+    "prerequisites": [],
+    "description": "",
+    "lengthTrimesters": 1,
+    "subjectArea": "Physical Education"
+  },
+  {
+    "id": "71810",
+    "name": "Team Sports",
+    "prerequisites": [],
+    "description": "",
+    "lengthTrimesters": 1,
+    "subjectArea": "Physical Education"
+  },
+  {
+    "id": "71740",
+    "name": "Total Sports I",
+    "prerequisites": [],
+    "description": "",
+    "lengthTrimesters": 1,
+    "subjectArea": "Physical Education"
+  },
+  {
+    "id": "71745",
+    "name": "Total Sports Ii",
+    "prerequisites": [],
+    "description": "",
+    "lengthTrimesters": 1,
+    "subjectArea": "Physical Education"
+  },
+  {
+    "id": "75351 + 75352",
+    "name": "Biology I",
+    "prerequisites": [
+      "75481 + 75482",
+      "75475 + 75476"
+    ],
+    "description": "Natural cycles/interactions; cells; genetics; biological change; life processes and diversity.",
+    "lengthTrimesters": 2,
+    "subjectArea": "Science",
+    "required": true,
+    "grades": [
+      11
+    ]
+  },
+  {
+    "id": "75475 + 75476",
+    "name": "Chemistry I",
+    "prerequisites": [
+      "75307 + 75308",
+      "75309 + 75310"
+    ],
+    "description": "Composition, structure, interactions, measurement, compounds, atoms, chemical reactions and kinetic theory.",
+    "lengthTrimesters": 2,
+    "subjectArea": "Science",
+    "required": true,
+    "grades": [
+      10
+    ]
+  },
+  {
+    "id": "75309 + 75310",
+    "name": "Earth Science",
+    "prerequisites": [],
+    "description": "Apply science/engineering practices to Earth/space phenomena; Earth systems/processes; human impacts; astronomy.",
+    "lengthTrimesters": 2,
+    "subjectArea": "Science",
+    "required": true,
+    "grades": [
+      9
+    ]
+  },
+  {
+    "id": "75481 + 75482",
+    "name": "Honors Chemistry I",
+    "prerequisites": [
+      "75307 + 75308",
+      "75309 + 75310"
+    ],
+    "description": "Composition, structure, interactions, measurement, compounds, atoms, chemical reactions and kinetic theory.",
+    "lengthTrimesters": 2,
+    "subjectArea": "Science",
+    "honors": true,
+    "required": true
+  },
+  {
+    "id": "75307 + 75308",
+    "name": "Honors Earth Science",
+    "prerequisites": [],
+    "description": "Earth/space science practices; Earth systems/processes; human impacts; astronomical structures/phenomena.",
+    "lengthTrimesters": 2,
+    "subjectArea": "Science",
+    "honors": true,
+    "required": true,
+    "grades": [
+      9
+    ]
+  },
+  {
+    "id": "75370",
+    "name": "Honors Biology II: Genetics and Biotechnology",
+    "prerequisites": [
+      "75351 + 75352"
+    ],
+    "description": "Identify/culture microorganisms; biotechnology techniques and principles.",
+    "lengthTrimesters": 1,
+    "subjectArea": "Science",
+    "honors": true,
+    "grades": [
+      10,
+      11,
+      12
+    ]
+  },
+  {
+    "id": "75380",
+    "name": "Honors Biology II: Physiology and Anatomy",
+    "prerequisites": [
+      "75351 + 75352"
+    ],
+    "description": "Structure and function of human organ systems.",
+    "lengthTrimesters": 1,
+    "subjectArea": "Science",
+    "honors": true,
+    "grades": [
+      10,
+      11,
+      12
+    ]
+  },
+  {
+    "id": "75371 + 75372",
+    "name": "IB Biology 11 SL",
+    "prerequisites": [
+      "75481 + 75482",
+      "75475 + 75476"
+    ],
+    "description": "Human organ systems; nucleic acids/proteins; genetics/DNA; biological change, life processes and diversity; assessments; SL/HL exam in grade 12.",
+    "lengthTrimesters": 2,
+    "subjectArea": "Science",
+    "honors": true,
+    "ib": true,
+    "required": true,
+    "grades": [
+      11
+    ]
+  },
+  {
+    "id": "75377 + 75378",
+    "name": "IB Biology 12 HL",
+    "prerequisites": [
+      "75371 + 75372"
+    ],
+    "description": "Plant biology; respiration/photosynthesis; animal physiology, genetics/evolution; neurobiology/behavior; assessments and HL exam.",
+    "lengthTrimesters": 2,
+    "subjectArea": "Science",
+    "honors": true,
+    "ib": true,
+    "required": true,
+    "grades": [
+      12
+    ]
+  },
+  {
+    "id": "75373",
+    "name": "IB Biology 12 SL",
+    "prerequisites": [
+      "75371 + 75372"
+    ],
+    "description": "Plant biology; respiration/photosynthesis; animal physiology, genetics/evolution; neurobiology/behavior; assessments and SL exam.",
+    "lengthTrimesters": 1,
+    "subjectArea": "Science",
+    "honors": true,
+    "ib": true,
+    "required": true,
+    "grades": [
+      12
+    ]
+  },
+  {
+    "id": "75007 + 75008 + 75009",
+    "name": "IB Sports Exercise and Health Science",
+    "prerequisites": [],
+    "description": "Anatomy/physiology, biomechanics, psychology and nutrition; practical investigation; analyze human performance; SL exam.",
+    "lengthTrimesters": 3,
+    "subjectArea": "Science",
+    "honors": true,
+    "ib": true,
+    "grades": [
+      11,
+      12
+    ]
+  },
+  {
+    "id": "75367",
+    "name": "Astronomy",
+    "prerequisites": [
+      "75307 + 75308",
+      "75309 + 75310"
+    ],
+    "description": "Navigate night sky; stars, supernovae, galaxies, black holes, extraterrestrial life, universe expansion, relativity, dark matter/energy; communicate astronomy research.",
+    "lengthTrimesters": 1,
+    "subjectArea": "Science"
+  },
+  {
+    "id": "75575",
+    "name": "Honors Chemistry II",
+    "prerequisites": [
+      "75481 + 75482",
+      "75475 + 75476"
+    ],
+    "description": "Further development of advanced chemistry concepts.",
+    "lengthTrimesters": 1,
+    "subjectArea": "Science",
+    "honors": true,
+    "grades": [
+      11,
+      12
+    ]
+  },
+  {
+    "id": "75497 + 75498",
+    "name": "IB Chemistry 12 HL",
+    "prerequisites": [
+      "74041+74042",
+      "75481 + 75482",
+      "74031+74032",
+      "75475 + 75476"
+    ],
+    "description": "Deeper chemistry principles; scientific principles; analyze experimental data; experimental/inquiry skills; assessments and HL exam.",
+    "lengthTrimesters": 2,
+    "subjectArea": "Science",
+    "honors": true,
+    "ib": true,
+    "grades": [
+      12
+    ]
+  },
+  {
+    "id": "75493 + 75494",
+    "name": "IB Chemistry 12 SL",
+    "prerequisites": [],
+    "description": "Chemistry principles/concepts; scientific principles; analyze experimental data; experimental/inquiry skills; assessments and SL exam.",
+    "lengthTrimesters": 2,
+    "subjectArea": "Science",
+    "honors": true,
+    "ib": true,
+    "grades": [
+      12
+    ]
+  },
+  {
+    "id": "75368",
+    "name": "Meteorology",
+    "prerequisites": [
+      "75307 + 75308",
+      "75309 + 75310"
+    ],
+    "description": "Weather fundamentals and forecasting.",
+    "lengthTrimesters": 1,
+    "subjectArea": "Science"
+  },
+  {
+    "id": "75561",
+    "name": "Outdoor Adventures Fall Environmental Science",
+    "prerequisites": [
+      "75351 + 75352"
+    ],
+    "description": "Natural systems, environmental stewardship and outdoor science.",
+    "lengthTrimesters": 1,
+    "subjectArea": "Science"
+  },
+  {
+    "id": "75563",
+    "name": "Outdoor Adventures Spring Environmental Science",
+    "prerequisites": [
+      "75351 + 75352"
+    ],
+    "description": "Natural systems, environmental stewardship and outdoor science.",
+    "lengthTrimesters": 1,
+    "subjectArea": "Science"
+  },
+  {
+    "id": "75562",
+    "name": "Outdoor Adventures Winter Environmental Science",
+    "prerequisites": [
+      "75351 + 75352"
+    ],
+    "description": "Natural systems, environmental stewardship and outdoor science.",
+    "lengthTrimesters": 1,
+    "subjectArea": "Science"
+  },
+  {
+    "id": "75690 + 75691 + 75692",
+    "name": "AP Physics I",
+    "prerequisites": [
+      "74041+74042",
+      "74031+74032"
+    ],
+    "description": "Newtonian mechanics; work, energy, power, mechanical waves, sound and circuits; inquiry labs; AP exam.",
+    "lengthTrimesters": 3,
+    "subjectArea": "Science",
+    "honors": true,
+    "grades": [
+      11,
+      12
+    ]
+  },
+  {
+    "id": "75667 + 75668",
+    "name": "Physics",
+    "prerequisites": [
+      "74041+74042",
+      "74031+74032"
+    ],
+    "description": "Physics of sports/motion, energy, electricity and waves; real-world phenomena; problem solving; laws of universe.",
+    "lengthTrimesters": 2,
+    "subjectArea": "Science",
+    "grades": [
+      11,
+      12
+    ]
+  },
+  {
+    "id": "77940 + 77941",
+    "name": "AP Geography",
+    "prerequisites": [],
+    "description": "Patterns/processes shaping human use of Earth's surface; spatial concepts, landscape analysis, geospatial data, regionalization, interconnections; AP exam.",
+    "lengthTrimesters": 2,
+    "subjectArea": "Social Studies",
+    "honors": true,
+    "required": true,
+    "grades": [
+      9,
+      10,
+      11,
+      12
+    ]
+  },
+  {
+    "id": "77391 + 77392",
+    "name": "AP US History",
+    "prerequisites": [],
+    "description": "Major events/people/processes from c.1491 to present; historical methods, sources, comparison, causation, continuity/change and themes; AP exam.",
+    "lengthTrimesters": 2,
+    "subjectArea": "Social Studies",
+    "honors": true,
+    "required": true,
+    "grades": [
+      10,
+      11,
+      12
+    ]
+  },
+  {
+    "id": "77030",
+    "name": "Civics 9",
+    "prerequisites": [],
+    "description": "American government; democratic process; founding documents including Constitution; government functions; citizen rights/responsibilities; elections and political spectrum.",
+    "lengthTrimesters": 1,
+    "subjectArea": "Social Studies",
+    "required": true,
+    "grades": [
+      9
+    ]
+  },
+  {
+    "id": "77930",
+    "name": "Geography 9",
+    "prerequisites": [],
+    "description": "Physical features, climate, cultural icons, maps/charts, migration/population, boundaries/governments, climate change and human impacts.",
+    "lengthTrimesters": 1,
+    "subjectArea": "Social Studies",
+    "required": true,
+    "grades": [
+      9
+    ]
+  },
+  {
+    "id": "77040",
+    "name": "Honors Civics 9",
+    "prerequisites": [],
+    "description": "Purpose/principles of government; institutions/processes; citizen rights/responsibilities; Constitution.",
+    "lengthTrimesters": 1,
+    "subjectArea": "Social Studies",
+    "honors": true,
+    "required": true,
+    "grades": [
+      9
+    ]
+  },
+  {
+    "id": "77011 + 77012",
+    "name": "US History 10",
+    "prerequisites": [
+      "77940 + 77941"
+    ],
+    "description": "Historical inquiry from early Indigenous history to present; diverse perspectives and multiple historical sources.",
+    "lengthTrimesters": 2,
+    "subjectArea": "Social Studies",
+    "required": true,
+    "grades": [
+      10
+    ]
+  },
+  {
+    "id": "77383 + 77384",
+    "name": "AP European History / IB History 11 HL",
+    "prerequisites": [
+      "77391 + 77392",
+      "77011 + 77012",
+      "73021 + 73022"
+    ],
+    "description": "European history from Renaissance to fall of USSR; thesis writing, analytical discussion, multiple perspectives; AP/IB exam preparation.",
+    "lengthTrimesters": 2,
+    "subjectArea": "Social Studies",
+    "honors": true,
+    "ib": true,
+    "required": true,
+    "grades": [
+      11
+    ]
+  },
+  {
+    "id": "77211",
+    "name": "Economics 12",
+    "prerequisites": [],
+    "description": "Scarcity and choice; market structures; supply/demand; personal finance; macroeconomics; global economy.",
+    "lengthTrimesters": 1,
+    "subjectArea": "Social Studies",
+    "required": true,
+    "grades": [
+      12
+    ]
+  },
+  {
+    "id": "73081 + 73082",
+    "name": "Honors Social Studies 10 / Honors English 10 Block",
+    "prerequisites": [
+      "77391 + 77392",
+      "77011 + 77012",
+      "73021 + 73022"
+    ],
+    "description": "Relationship of history, literature and communication; preparatory for IB English 11 and AP/IB European History 11.",
+    "lengthTrimesters": 3,
+    "subjectArea": "Social Studies / English",
+    "honors": true,
+    "grades": [
+      10
+    ]
+  },
+  {
+    "id": "77159",
+    "name": "US History Seminar",
+    "prerequisites": [
+      "77391 + 77392"
+    ],
+    "description": "Major U.S. history events; analyze problems, concepts and primary documents.",
+    "lengthTrimesters": 1,
+    "subjectArea": "Social Studies"
+  },
+  {
+    "id": "77141 + 77142",
+    "name": "World History 11",
+    "prerequisites": [
+      "77391 + 77392"
+    ],
+    "description": "Global history from human origins to present; regions of Africa, Asia, Europe and Americas; analyze roots of current issues using historical evidence.",
+    "lengthTrimesters": 2,
+    "subjectArea": "Social Studies",
+    "required": true,
+    "grades": [
+      11
+    ]
+  },
+  {
+    "id": "77388",
+    "name": "AP US Government and Politics",
+    "prerequisites": [],
+    "description": "Political science; Constitution, political beliefs/behavior, interest groups, media, institutions, public policy, civil rights/liberties; AP exam.",
+    "lengthTrimesters": 1,
+    "subjectArea": "Social Studies",
+    "honors": true,
+    "required": true,
+    "grades": [
+      12
+    ]
+  },
+  {
+    "id": "77292",
+    "name": "College Honors Economics",
+    "prerequisites": [],
+    "description": "Economic concepts; supply/demand; markets; government role; factor markets; economic applications.",
+    "lengthTrimesters": 1,
+    "subjectArea": "Social Studies",
+    "honors": true,
+    "required": true
+  },
+  {
+    "id": "77224",
+    "name": "Economics (Hybrid)",
+    "prerequisites": [],
+    "description": "Scarcity and choice; market structures; supply/demand; personal finance; macroeconomics; global economy.",
+    "lengthTrimesters": 1,
+    "subjectArea": "Social Studies",
+    "required": true,
+    "grades": [
+      12
+    ]
+  },
+  {
+    "id": "77220",
+    "name": "US Government and Politics 12",
+    "prerequisites": [],
+    "description": "American political system; local/state/national processes; branches; constitutional/legal principles; active citizenship; policy debate; primary sources/court cases.",
+    "lengthTrimesters": 1,
+    "subjectArea": "Social Studies",
+    "required": true,
+    "grades": [
+      12
+    ]
+  },
+  {
+    "id": "77387",
+    "name": "US Government and Politics Hybrid",
+    "prerequisites": [],
+    "description": "American political system; government processes/branches; constitutional/legal principles; active citizenship; policy debate; primary sources/court cases.",
+    "lengthTrimesters": 1,
+    "subjectArea": "Social Studies",
+    "required": true,
+    "grades": [
+      12
+    ]
+  },
+  {
+    "id": "77156",
+    "name": "US Government and Politics Seminar",
+    "prerequisites": [],
+    "description": "Analyze Constitution, political beliefs/behavior, interest groups, media, government institutions, public policy, civil rights/liberties.",
+    "lengthTrimesters": 1,
+    "subjectArea": "Social Studies"
+  },
+  {
+    "id": "77109",
+    "name": "America Through Multimedia",
+    "prerequisites": [],
+    "description": "Origins/evolution of radio, film, social media and video games; media's influence on history/culture.",
+    "lengthTrimesters": 1,
+    "subjectArea": "Social Studies"
+  },
+  {
+    "id": "77103",
+    "name": "Globe Trekker",
+    "prerequisites": [],
+    "description": "Explore world regions; challenge misconceptions; research history, landmarks, language, traditions, religion, food, etiquette, architecture, art and transport.",
+    "lengthTrimesters": 1,
+    "subjectArea": "Social Studies"
+  },
+  {
+    "id": "77614",
+    "name": "Honors African American History",
+    "prerequisites": [],
+    "description": "African and African-American experience and its influence; historical, geographic, social, political, economic and cultural perspectives; major U.S. events from African-American perspectives.",
+    "lengthTrimesters": 1,
+    "subjectArea": "Social Studies",
+    "honors": true
+  },
+  {
+    "id": "77377 + 77378",
+    "name": "IB History of the Middle East and Africa 12 HL",
+    "prerequisites": [
+      "77383 + 77384"
+    ],
+    "description": "Prepare for IB History exam; selected European history; modern Middle East and Africa; relationships with Europe/US; thesis, analysis, research and multiple perspectives.",
+    "lengthTrimesters": 2,
+    "subjectArea": "Social Studies",
+    "honors": true,
+    "ib": true,
+    "required": true,
+    "grades": [
+      12
+    ]
+  },
+  {
+    "id": "77104",
+    "name": "Modern Global Issues",
+    "prerequisites": [],
+    "description": "Global perspectives; human rights, trafficking, child labor, water/food security, terrorism/extremism, environment, privacy/cybersecurity, disease/disaster response.",
+    "lengthTrimesters": 1,
+    "subjectArea": "Social Studies"
+  },
+  {
+    "id": "77610",
+    "name": "Multicultural Perspectives",
+    "prerequisites": [],
+    "description": "",
+    "lengthTrimesters": 1,
+    "subjectArea": "Social Studies"
+  },
+  {
+    "id": "77545+77546",
+    "name": "Ap Psychology",
+    "prerequisites": [],
+    "description": "",
+    "lengthTrimesters": 2,
+    "subjectArea": "Social Studies"
+  },
+  {
+    "id": "77530",
+    "name": "Criminal Justice",
+    "prerequisites": [],
+    "description": "",
+    "lengthTrimesters": 1,
+    "subjectArea": "Social Studies"
+  },
+  {
+    "id": "77571+77572+77573",
+    "name": "Ib Psychology Sl",
+    "prerequisites": [],
+    "description": "",
+    "lengthTrimesters": 3,
+    "ib": true,
+    "required": true,
+    "subjectArea": "Social Studies"
+  },
+  {
+    "id": "77560",
+    "name": "Psychology I",
+    "prerequisites": [],
+    "description": "",
+    "lengthTrimesters": 1,
+    "subjectArea": "Social Studies"
+  },
+  {
+    "id": "77550",
+    "name": "Psychology Ii",
+    "prerequisites": [],
+    "description": "",
+    "lengthTrimesters": 1,
+    "subjectArea": "Social Studies"
+  },
+  {
+    "id": "77520",
+    "name": "Sociology",
+    "prerequisites": [],
+    "description": "",
+    "lengthTrimesters": 1,
+    "subjectArea": "Social Studies"
+  },
+  {
+    "id": "77920",
+    "name": "Youth Issues",
+    "prerequisites": [],
+    "description": "",
+    "lengthTrimesters": 1,
+    "subjectArea": "Social Studies"
+  },
+  {
+    "id": "76116",
+    "name": "Engineering Design & Fabrication I",
+    "prerequisites": [],
+    "description": "",
+    "lengthTrimesters": 1,
+    "subjectArea": "Career Technical Education"
+  },
+  {
+    "id": "76117",
+    "name": "Engineering Design & Fabrication Ii",
+    "prerequisites": [],
+    "description": "",
+    "lengthTrimesters": 1,
+    "subjectArea": "Career Technical Education"
+  },
+  {
+    "id": "76118",
+    "name": "Introduction To Cnc Machining",
+    "prerequisites": [],
+    "description": "",
+    "lengthTrimesters": 1,
+    "subjectArea": "Career Technical Education"
+  },
+  {
+    "id": "76112",
+    "name": "Cabinetry I",
+    "prerequisites": [],
+    "description": "",
+    "lengthTrimesters": 1,
+    "subjectArea": "Career Technical Education"
+  },
+  {
+    "id": "76113",
+    "name": "Cabinetry Ii",
+    "prerequisites": [],
+    "description": "",
+    "lengthTrimesters": 1,
+    "subjectArea": "Career Technical Education"
+  },
+  {
+    "id": "76114",
+    "name": "Cabinetry Iii",
+    "prerequisites": [],
+    "description": "",
+    "lengthTrimesters": 1,
+    "subjectArea": "Career Technical Education"
+  },
+  {
+    "id": "76610",
+    "name": "Intro To Welding & Manufacturing",
+    "prerequisites": [],
+    "description": "",
+    "lengthTrimesters": 1,
+    "subjectArea": "Career Technical Education"
+  },
+  {
+    "id": "76119",
+    "name": "Maker Methods",
+    "prerequisites": [],
+    "description": "",
+    "lengthTrimesters": 1,
+    "subjectArea": "Career Technical Education"
+  },
+  {
+    "id": "76620",
+    "name": "Welding & Manufacturing",
+    "prerequisites": [],
+    "description": "",
+    "lengthTrimesters": 1,
+    "subjectArea": "Career Technical Education"
+  },
+  {
+    "id": "76528+76529",
+    "name": "Ap Photography (Ap Studio Art)",
+    "prerequisites": [],
+    "description": "",
+    "lengthTrimesters": 2,
+    "subjectArea": "Art"
+  },
+  {
+    "id": "76115",
+    "name": "Architectural Drafting And Design",
+    "prerequisites": [],
+    "description": "",
+    "lengthTrimesters": 1,
+    "subjectArea": "Technology Education"
+  },
+  {
+    "id": "76541",
+    "name": "Digital Photography I",
+    "prerequisites": [],
+    "description": "",
+    "lengthTrimesters": 1,
+    "subjectArea": "Art"
+  },
+  {
+    "id": "76542",
+    "name": "Digital Photography Ii",
+    "prerequisites": [],
+    "description": "",
+    "lengthTrimesters": 1,
+    "subjectArea": "Art"
+  },
+  {
+    "id": "76104",
+    "name": "Exploring Construction",
+    "prerequisites": [],
+    "description": "",
+    "lengthTrimesters": 1,
+    "subjectArea": "Career Technical Education"
+  },
+  {
+    "id": "76532+76533",
+    "name": "Coll Honors Digital Photography",
+    "prerequisites": [],
+    "description": "",
+    "lengthTrimesters": 2,
+    "honors": true,
+    "subjectArea": "Art"
+  },
+  {
+    "id": "76543",
+    "name": "Digital Videography I",
+    "prerequisites": [],
+    "description": "",
+    "lengthTrimesters": 1,
+    "subjectArea": "Art"
+  },
+  {
+    "id": "76510",
+    "name": "Graphic Design I",
+    "prerequisites": [],
+    "description": "",
+    "lengthTrimesters": 1,
+    "subjectArea": "Art"
+  },
+  {
+    "id": "76530",
+    "name": "Graphic Design Ii",
+    "prerequisites": [],
+    "description": "",
+    "lengthTrimesters": 1,
+    "subjectArea": "Art"
+  },
+  {
+    "id": "76531",
+    "name": "Graphic Design Iii",
+    "prerequisites": [],
+    "description": "",
+    "lengthTrimesters": 1,
+    "subjectArea": "Art"
+  },
+  {
+    "id": "76840",
+    "name": "Auto Technology I",
+    "prerequisites": [
+      "76810"
+    ],
+    "description": "Automotive theory; service engines and related systems; prerequisite for Automotive Technology II.",
+    "lengthTrimesters": 1,
+    "subjectArea": "Technology Education"
+  },
+  {
+    "id": "76850",
+    "name": "Auto Technology II",
+    "prerequisites": [],
+    "description": "Automotive theory; brake, driveline and suspension service.",
+    "lengthTrimesters": 1,
+    "subjectArea": "Technology Education"
+  },
+  {
+    "id": "76225 + 76226 + 76227",
+    "name": "Honors Trade & Industrial Internship Job",
+    "prerequisites": [],
+    "description": "Employment skills and on-the-job success in auto, graphics, electrical, drafting, cabinetry, machine operations, fabrication, construction and welding.",
+    "lengthTrimesters": 3,
+    "subjectArea": "Technology Education",
+    "honors": true
+  },
+  {
+    "id": "76215 + 76216 + 76217",
+    "name": "Honors Trade & Industrial Internship Seminar",
+    "prerequisites": [],
+    "description": "Employment skills and on-the-job success in auto, graphics, electrical, drafting, cabinetry, machine operations, fabrication, construction and welding.",
+    "lengthTrimesters": 3,
+    "subjectArea": "Technology Education",
+    "honors": true
+  },
+  {
+    "id": "76810",
+    "name": "Outdoor Power Equipment",
+    "prerequisites": [],
+    "description": "Maintain/repair four-stroke small gas engines; engine operation and math.",
+    "lengthTrimesters": 1,
+    "subjectArea": "Technology Education"
+  },
+  {
+    "id": "76820",
+    "name": "Power Sports Engines",
+    "prerequisites": [
+      "76810"
+    ],
+    "description": "Maintain/repair internal combustion engines used in scooters, motorcycles, snowmobiles and boats; engine principles and math.",
+    "lengthTrimesters": 1,
+    "subjectArea": "Technology Education"
+  }
+]
