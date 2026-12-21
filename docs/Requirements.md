@@ -9,7 +9,7 @@ Students need a **minimum of 27 credits** and must complete the required courses
 | Requirement | Credits | Required coursework |
 |---|---:|---|
 | English Language Arts | 4 | English 9 (1), English 10 (1), English 11 choice (1), English 12 choice (1). |
-| Social Studies | 4 | Civics 9 (0.5), Geography 9 (0.5), U.S. History 10 (1), World History 11 (1), and U.S. Government and Politics 12 (0.5), plus other Social Studies credit as needed. |
+| Social Studies | 4 | Civics 9 (0.5), Geography 9 (0.5), U.S. History 10 (1), World History 11 (1), Economics 12 (0.5), and U.S. Government and Politics 12 (0.5). |
 | Mathematics | 3 | HS Intermediate Algebra (1), HS Geometry (1), HS Algebra II (1). |
 | Science | 3 | Earth Science (1), Chemistry (1), Biology (1). Each discipline has its own one-credit requirement; see Science below. |
 | Physical Education | 1 | Physical Education I (0.5), Physical Education II (0.5). |
@@ -40,9 +40,10 @@ The guide also lists AP, STEAM, and college English alternatives at particular s
 - **Geography 9 (0.5):** Geography 9 (`77930`) or AP Geography (`77940 + 77941`). AP Geography earns 1 credit; credit beyond the 0.5 Geography requirement counts as a general elective.
 - **U.S. History 10 (1):** U.S. History 10 (`77011 + 77012`) or AP U.S. History (`77391 + 77392`).
 - **World History 11 (1):** World History 11 (`77141 + 77142`) or AP European History / IB History 11 HL (`77383 + 77384`).
-- **U.S. Government and Politics 12 (0.5):** U.S. Government and Politics 12 (`77220`) or AP U.S. Government and Politics (`77388`).
+- **Economics 12 (0.5):** Economics 12 (`77211`), Economics (Hybrid) (`77224`), or College Honors Economics (`77292`).
+- **U.S. Government and Politics 12 (0.5):** U.S. Government and Politics 12 (`77220`), AP U.S. Government and Politics (`77388`), or U.S. Government and Politics Hybrid (`77387`).
 
-Economics 12 (`77211`) and other Social Studies courses can contribute toward the 4-credit Social Studies total, but Economics 12 is not a separate required course. The course catalog contains other Social Studies courses; they can contribute to the credit total without replacing the specifically required courses above.
+The course catalog contains other Social Studies courses; they can contribute toward the 4-credit Social Studies total without replacing the specifically required courses above.
 
 ### Mathematics
 

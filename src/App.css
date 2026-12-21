@@ -205,6 +205,8 @@
 .header-credit-label span,.header-course-count { color: #444654; font-size: 10px; white-space: nowrap; }
 .header-credit-bar { width: 100px; height: 7px; overflow: hidden; border-radius: 99px; background: #d3e4fe; }
 .header-credit-bar span { display: block; height: 100%; border-radius: inherit; background: var(--launchpad-primary); transition: width .2s ease; }
+.graduation-met-indicator { display: inline-flex; align-items: center; gap: 4px; padding: 4px 8px; border: 1px solid #9ad2b5; border-radius: 999px; background: #e7f8ee; color: #17633c; font-size: 9px; font-weight: 700; white-space: nowrap; }
+.graduation-met-indicator > span:first-child { font-size: 12px; line-height: 1; }
 .top-actions { gap: 8px; }
 .plan-switch { color: var(--launchpad-navy); }
 .manage-plans-button,.print-button { color: var(--launchpad-primary); border-color: #c5c5d6; }
@@ -253,6 +255,8 @@
   .header-credit-label { display: flex; flex-direction: column; gap: 0; line-height: 1.1; }
   .header-credit-label strong { font-size: 12px; }
   .header-credit-label span,.header-course-count { font-size: 7px; }
+  .graduation-met-indicator { gap: 0; padding: 3px 5px; }
+  .graduation-met-label { display: none; }
   .top-actions { gap: 4px; }
   .manage-plans-button { padding: 6px 7px; font-size: 9px; }
   .print-button { padding: 6px 7px; }
@@ -322,8 +326,49 @@ body { background: #f8f9ff; color: #0b1c30; }
 .planned-course:has(.planned-course-info.requirement-course) { border-radius: 7px; background: var(--requirement-tint); }
 .planned-course-info.requirement-course { background: transparent !important; }
 .planned-course.planned-drop-target:has(.planned-course-info.requirement-course) { background: color-mix(in srgb, var(--requirement-tint) 65%, #b3fff3); }
+.year-grid { align-items: start; }
+.year-card { align-self: start; }
+.year-controls { display: flex; align-items: center; gap: 5px; }
+.year-collapse-toggle { width: 24px; height: 24px; display: grid; place-items: center; border: 1px solid #dce4f2; border-radius: 6px; background: #fff; color: #5164c2; font-size: 14px; line-height: 1; cursor: pointer; }
+.year-collapse-toggle:hover,.year-collapse-toggle:focus-visible { border-color: #9aa8dc; background: #f3f5ff; outline: none; }
+.collapsed-year-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; margin: -4px 0 10px; }
+.collapsed-year-controls button { display: inline-flex; align-items: center; gap: 7px; padding: 5px 9px; border: 1px solid #dce4f2; border-radius: 7px; background: #f8f9ff; color: #0b1c30; font-size: 10px; font-weight: 700; }
+.collapsed-year-controls button span { color: #68728e; font-size: 9px; font-weight: 500; }
+.collapsed-year-controls button:hover,.collapsed-year-controls button:focus-visible { border-color: #9aa8dc; background: #eef1ff; outline: none; }
+.required-course-filter { margin-top: 8px; min-height: auto; }
+.required-course-filter .form-check-input { margin-top: .2em; }
+.required-course-filter .form-check-label { color: #586a60; font-size: 10px; font-weight: 600; }
 @media (min-width: 1201px) {
   .plan-panel { padding: 12px; }
   .year-course-list { min-height: 110px; }
 }
 .grade-warning { color: #a84532; font-weight: 600; }
+@media print {
+  @page { margin: 12mm; }
+  html,body,#root,.app-shell { height: auto !important; min-height: 0 !important; overflow: visible !important; background: #fff !important; }
+  .topbar { position: static !important; height: auto !important; min-height: 0 !important; padding: 0 0 10px !important; border-bottom: 1px solid #cbd3df; }
+  .top-actions,.catalog-panel,.intro-row,.page-footer,.collapsed-year-controls,.text-action,.year-collapse-toggle,.collapse-panel-button,.drag-handle,.remove-course,.coursework-add,.coursework-remove,.modal,.modal-backdrop { display: none !important; }
+  .page-wrap { width: 100% !important; max-width: none !important; margin: 0 !important; padding: 0 !important; }
+  .content-grid { display: grid !important; grid-template-columns: repeat(2,minmax(0,1fr)) !important; grid-template-areas: "plan-heading plan-heading" "year-grid year-grid" "requirements other-courses" !important; gap: 12px !important; height: auto !important; min-height: 0 !important; align-items: start !important; }
+  .plan-panel { display: contents !important; height: auto !important; min-height: 0 !important; overflow: visible !important; padding: 0 !important; border: 0 !important; box-shadow: none !important; }
+  .plan-heading { grid-area: plan-heading; margin: 0 !important; }
+  .plan-columns { display: contents !important; }
+  .year-grid { grid-area: year-grid; display: grid !important; grid-template-columns: repeat(2,minmax(0,1fr)) !important; align-content: start !important; gap: 8px !important; overflow: visible !important; }
+  .year-card { align-self: start !important; break-inside: avoid; }
+  .planned-course { padding-left: 0 !important; }
+  .year-capacity,.year-course-list,.fit-note,.course-warning,.coursework-section-heading p,.coursework-help,.coursework-empty,.coursework-record-top span,.coursework-record-notes,.coursework-target,.requirements-heading p,.requirements-total span,.requirements-total-progress > span,.requirement-summary,.requirement-details,.requirement-warning,.requirements-notes,.evaluation-warnings { font-size: 10px !important; }
+  .planned-course-info strong { font-size: 11px !important; }
+  .coursework-record-top strong,.requirement-fraction { font-size: 10px !important; }
+  .requirement-fraction span { font-size: 9px !important; }
+  .planned-course-info > span,.planned-course-info small,.planned-course-info .course-warning { font-size: 9px !important; }
+  .counted-courses li { font-size: 10px !important; }
+  .year-course-list,.year-empty { min-height: 0 !important; }
+  .fit-note { padding: 5px 7px !important; }
+  .coursework-manager { grid-area: other-courses; min-width: 0 !important; height: auto !important; min-height: 0 !important; overflow: visible !important; margin: 0 !important; padding: 12px !important; break-inside: avoid; }
+  .other-course-record { grid-template-columns: minmax(0,1fr) !important; }
+  .graduation-requirements { grid-area: requirements; height: auto !important; min-height: 0 !important; overflow: visible !important; margin: 0 !important; padding: 12px !important; break-inside: auto; }
+  .requirement-card:not([open]) > .requirement-details { display: block !important; }
+  .coursework-list-panel,.requirement-card,.year-card { break-inside: avoid; }
+  .evaluation-warnings { break-inside: avoid; }
+  .course-warning { color: #805d31; }
+}

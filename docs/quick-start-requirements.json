@@ -53,6 +53,7 @@
       { "label": "Personal Money Management", "standard": ["70350"] }
     ],
     "12": [
+      { "label": "Economics 12", "standard": ["77211"], "advanced": ["77292"] },
       { "label": "U.S. Government and Politics 12", "standard": ["77220"], "advanced": ["77388"] }
     ]
   }
