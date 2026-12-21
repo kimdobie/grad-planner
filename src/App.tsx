@@ -11,6 +11,7 @@ import './App.css'
 type Course = { id: string; name: string; description: string; prerequisites: string[]; lengthTrimesters: 1 | 2 | 3; grades?: number[]; subjectArea?: string; honors?: boolean; ib?: boolean; required?: boolean; elective?: boolean }
 type Selection = { instanceId: string; courseId?: string; customCourseId?: string }
 type Plan = { name: string; years: Record<number, Selection[]>; favorites: string[]; middleSchoolCourses: CourseworkRecord[]; offYearCourses: CourseworkRecord[]; customCourses: CustomCourse[]; quickStartCompleted?: boolean }
+type QuickStartSuggestion = { label: string; standard: string[]; advanced?: string[] }
 const courses = catalog as Course[]
 const courseNumber = (id: string) => {
   const match = id.match(/\d+/)
@@ -238,9 +239,9 @@ function App() {
     const customCourses = [...plan.customCourses]
     if (addSuggestedCourses) {
       for (const grade of gradeList) {
-        const suggestions = quickStartConfig.grades[String(grade) as keyof typeof quickStartConfig.grades]
+        const suggestions = quickStartConfig.grades[String(grade) as keyof typeof quickStartConfig.grades] as QuickStartSuggestion[]
         for (const suggestion of suggestions) {
-          const ids = useAdvancedQuickStart && 'advanced' in suggestion ? suggestion.advanced : suggestion.standard
+          const ids = useAdvancedQuickStart ? suggestion.advanced ?? suggestion.standard : suggestion.standard
           for (const courseId of ids) {
             if (!courses.some((course) => course.id === courseId)) continue
             if (!years[grade].some((selection) => selection.courseId === courseId)) years[grade].push({ instanceId: crypto.randomUUID(), courseId })
@@ -451,13 +452,13 @@ function App() {
     } else if (source.kind === 'selection' && typeof source.instanceId === 'string' && typeof source.fromGrade === 'number') {
       const selection = plan.years[source.fromGrade].find((item) => item.instanceId === source.instanceId)
       if (!selection) return
-      if (source.fromGrade === target.grade) {
-        const items = plan.years[target.grade]
+      if (source.fromGrade === destinationGrade) {
+        const items = plan.years[destinationGrade]
         if (items.at(-1)?.instanceId === selection.instanceId) return
-        update({ ...plan, years: { ...plan.years, [target.grade]: [...items.filter((item) => item.instanceId !== selection.instanceId), selection] } })
+        update({ ...plan, years: { ...plan.years, [destinationGrade]: [...items.filter((item) => item.instanceId !== selection.instanceId), selection] } })
         return
       }
-      update({ ...plan, years: { ...plan.years, [source.fromGrade]: plan.years[source.fromGrade].filter((item) => item.instanceId !== source.instanceId), [target.grade]: [...plan.years[target.grade], selection] } })
+      update({ ...plan, years: { ...plan.years, [source.fromGrade]: plan.years[source.fromGrade].filter((item) => item.instanceId !== source.instanceId), [destinationGrade]: [...plan.years[destinationGrade], selection] } })
     }
   }
 
